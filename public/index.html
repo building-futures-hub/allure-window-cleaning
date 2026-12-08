@@ -2664,7 +2664,7 @@ init();
   </div>
   <p class="wx-alert" id="wxAlert" role="status"></p>
   <div class="wx-days" id="wxDays"></div>
-  <p class="wx-src">Forecast from the National Weather Service. Dust storms can pop up with only a few hours' notice. If one hits within a day or two of your cleaning, call us.</p>
+  <p class="wx-src"><span id="wxDemo" hidden><b>Sample week for demonstration.</b> </span>Forecast from the National Weather Service. Dust storms can pop up with only a few hours' notice. If one hits within a day or two of your cleaning, call us.</p>
 </div></section>
 <script>
 /* Cleaning outlook: National Weather Service forecast + active dust/storm alerts. Hidden if the weather service can't be reached. */
@@ -2686,9 +2686,13 @@ init();
     return['good','Clear and calm'];
   }
   function icon(f){return DUST.test(f)?'🌪️':STORM.test(f)?'⛈️':/rain|shower/i.test(f)?'🌧️':/cloud/i.test(f)?(/partly|mostly sunny/i.test(f)?'⛅':'☁️'):'☀️'}
-  j(API+'/points/'+LAT+','+LON).then(function(pt){
+  var demo=/[?&]wxdemo\b/.test(location.search);
+  function demoData(){var t=new Date();t.setHours(6,0,0,0);var f=[['Sunny','5 mph',0],['Mostly Sunny','5 to 10 mph',5],['Chance Showers And Thunderstorms','10 to 15 mph',40],['Widespread Blowing Dust','15 to 30 mph',10],['Rain Likely','10 mph',70],['Partly Sunny','15 to 20 mph',10],['Sunny','5 mph',0]];
+    var per=f.map(function(x,i){return{name:i?'':'Today',startTime:new Date(t.getTime()+i*864e5).toISOString(),isDaytime:true,temperature:72+i,temperatureUnit:'F',probabilityOfPrecipitation:{value:x[2]},windSpeed:x[1],shortForecast:x[0]}});
+    return[{properties:{periods:per}},{features:[{properties:{event:'Blowing Dust Advisory',onset:new Date(t.getTime()+864e5*3+3*36e5).toISOString(),ends:new Date(t.getTime()+864e5*3+10*36e5).toISOString()}}]}]}
+  (demo?Promise.resolve(demoData()):j(API+'/points/'+LAT+','+LON).then(function(pt){
     return Promise.all([j(pt.properties.forecast),j(API+'/alerts/active?point='+LAT+','+LON).catch(function(){return{features:[]}})]);
-  }).then(function(r){
+  })).then(function(r){
     var per=r[0].properties.periods.filter(function(p){return p.isDaytime}).slice(0,7);
     if(!per.length) return;
     var alerts=r[1].features.map(function(f){return f.properties}).filter(function(a){return DUST.test(a.event)||/severe thunderstorm|flood|high wind/i.test(a.event)});
@@ -2700,6 +2704,7 @@ init();
       var name=i===0?(/tonight|this/i.test(p.name)?p.name:'Today'):s.toLocaleDateString('en-US',{weekday:'short',timeZone:'America/Phoenix'});
       return '<div class="wx-day '+rt[0]+'" title="'+esc(p.shortForecast)+'"><b>'+esc(name)+'</b><span class="ic" aria-hidden="true">'+icon(p.shortForecast)+'</span><span class="t">'+p.temperature+'°'+esc(p.temperatureUnit)+'</span><span class="tag">'+lbl+'</span><span class="why">'+esc(rt[1])+'</span></div>';
     }).join('');
+    if(demo)document.getElementById('wxDemo').hidden=false;
     box.hidden=false;
   }).catch(function(){/* keep hidden */});
 })();
