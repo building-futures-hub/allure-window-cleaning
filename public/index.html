@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<link rel="icon" type="image/png" href="img/favicon.png">
+<title>Allure Window Cleaning</title>
+<meta name="description" content="Residential and commercial window cleaning, solar panel cleaning and solar bird guards in the East Valley. Get an instant solar cleaning estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly local pro, clean and confident, no hype
+   IDEA: a sheet of reflective tower glass, like the logo card: dark panes, thin teal mullions
+   PICTURE: the real job photo framed in a glass pane, with the solar calculator as the working tool
+   COLOUR and TYPE: logo navy and teal, white glass highlights; Josefin Sans (logo lettering) + Inter
+   LAYOUT: header, hero with photo, services, calculator, commercial, work, about, FAQ, contact, footer */
+:root{color-scheme:light dark;--navy:#0b1b27;--navy2:#102838;--teal:#41bfb4;--teal-d:#1f8f85;--bg:light-dark(#f4f8f9,#0b1b27);--card:light-dark(#fff,#112a3a);--ink:light-dark(#0e1d28,#e8f1f4);--muted:light-dark(#4f6370,#9fb4bf);--line:light-dark(#d5e2e6,#20414f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Josefin Sans',sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--teal);color:#06231f;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.tbd{background:#fff3a8;color:#3a3000;border-radius:3px;padding:0 4px;box-shadow:0 0 0 1px #e2c94b}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Allure Window Cleaning, LLC","alternateName":"Allure Window Cleaning","description":"Residential and commercial window cleaning, solar panel cleaning and solar bird guard installation in San Tan Valley and the East Valley.","telephone":"+1-480-466-4253","email":"allurewindowsaz@gmail.com","foundingDate":"2015","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],"founder":[{"@type":"Person","name":"Jeremy Young"},{"@type":"Person","name":"Hannah Young"}],"address":{"@type":"PostalAddress","streetAddress":"4935 E Vista Grande","addressLocality":"San Tan Valley","addressRegion":"AZ","postalCode":"85140","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":33.1944373,"longitude":-111.5125248},"sameAs":["https://www.yelp.com/biz/allure-window-cleaning-queen-creek-4","https://www.facebook.com/Allurewindowcleaning/","https://maps.google.com/?cid=8590867849072351156"]}</script>
+</head>
+<body>
+
+<style>
+.draft{background:#fff3a8;color:#3a3000;font-size:14px;text-align:center;padding:8px 16px}
+.hd{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #1d3b4b}
+.hd .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:46px;height:auto}.brand b{font:700 19px/1.1 'Josefin Sans',sans-serif;letter-spacing:.01em}
+.hd nav{display:flex;gap:18px;font-size:15px}.hd nav a{text-decoration:none;color:#cfe3e8}.hd nav a:hover{color:var(--teal)}
+.hd .ph{font-weight:600;text-decoration:none;white-space:nowrap}
+.mb{display:none;width:44px;height:44px;border:1px solid #2a5566;border-radius:8px;background:transparent;color:#fff;cursor:pointer;flex:none;align-items:center;justify-content:center}
+.mb svg{width:22px;height:22px}@media(min-width:1181px){.hd nav .mo{display:none}}
+@media(max-width:1180px){.mb{display:inline-flex}.hd nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;gap:0;padding:6px max(5vw,16px) 14px;border-bottom:1px solid #1d3b4b;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hd.open nav{display:flex}.hd nav a{padding:13px 2px;font-size:17px;border-bottom:1px solid #18394a}.hd nav a:last-child{border-bottom:0}.hd{position:sticky}}
+@media(max-width:480px){.hd .ph{display:none}.brand b{font-size:16px}.brand img{width:38px}.hd .btn{padding:0 14px;font-size:15px;min-height:44px}.hd .wrap{gap:8px;flex-wrap:nowrap}.hd .btn{flex:none}}
+</style>
+<div class="draft">Draft preview. Anything <span class="tbd">highlighted</span> needs Jeremy's real info before launch.</div>
+<header class="hd"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo-mark.png" alt="" width="46" height="41"><b>Allure Window Cleaning</b></a>
+  <nav aria-label="Main" id="mnav"><a href="#services">Services</a><a href="#solar">Solar estimate</a><a href="#commercial">Commercial</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#faq" class="mo">FAQ</a><a href="#contact" class="mo">Contact</a></nav>
+  <a class="ph" href="tel:+14804664253">(480) 466-4253</a>
+  <a class="btn" href="#contact">Get a quote</a>
+  <button class="mb" id="mBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div></header>
+
+<style>
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-12px;background:url(img/office-tower.webp) center 40%/cover no-repeat;filter:blur(3px) saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,27,39,.96) 0%,rgba(11,27,39,.86) 45%,rgba(11,27,39,.6) 100%),linear-gradient(0deg,rgba(11,27,39,.7),transparent 40%)}
+.hero .wrap{z-index:1}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(44px,7vw,96px) max(5vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,54px)}.hero h1 span{color:var(--teal)}
+.hero p{color:#c9dde3;font-size:18px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid #2a5566;border-radius:99px;padding:5px 12px;font-size:14px;color:#d8eaee}
+.pane{position:relative;justify-self:center;width:min(330px,100%);padding:12px;border-radius:14px;background:linear-gradient(145deg,#1b4a5c,#0d2431);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
+.pane img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.pane::after{content:"";position:absolute;inset:12px;border-radius:8px;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none;animation:shine 5s ease-in-out 1s infinite}
+@keyframes shine{0%,70%{opacity:0;transform:translateX(-30%)}80%{opacity:1}100%{opacity:0;transform:translateX(30%)}}
+.pane figcaption{font-size:13px;color:#a9c4cc;margin-top:8px;text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pane{width:min(280px,100%)}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Streak-free windows and <span>clean solar panels</span> across San Tan Valley and the East Valley</h1>
+    <p>Homes, storefronts and office buildings. Family-owned since 2015, Allure Window Cleaning gets the dust and hard-water spots off your glass and your panels, so you can see out and your system can do its job.</p>
+    <div class="cta"><a class="btn" href="#solar">Price my solar cleaning</a><a class="btn ghost" href="#contact">Request a window quote</a></div>
+    <ul class="chips"><li>&#9733; 5.0 from 34 Google reviews</li><li>Residential</li><li>Commercial</li><li>Solar panel cleaning</li><li>Solar bird guards</li></ul>
+  </div>
+  <figure class="pane" style="margin:0"><img src="img/on-the-job.webp" alt="Allure Window Cleaning cleaning storefront windows with a water-fed pole" width="296" height="395"><figcaption>On the job at a <span class="tbd">local storefront</span></figcaption></figure>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc div{padding:16px 18px 20px}.svc p{color:var(--muted);margin:0;font-size:15.5px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2>What we clean</h2>
+  <p class="lede">One call covers the glass on your home or business and the panels on your roof.</p>
+  <div class="svc">
+    <article><img src="img/patio-doors.webp" alt="Clean sliding glass patio doors at a desert home" loading="lazy"><div><h3>Residential windows</h3><p>Inside and out, including sliders, patio doors and glass garage doors.</p></div></article>
+    <article><img src="img/storefront-insurance.webp" alt="Clean storefront windows at an insurance office" loading="lazy"><div><h3>Commercial windows</h3><p>Storefronts, offices and building entrances, on a one-time or regular schedule.</p></div></article>
+    <article><img src="img/solar-before-after.webp" alt="Solar panels before and after cleaning" loading="lazy"><div><h3>Solar panel cleaning</h3><p>Dusty, spotted panels make less power. We get them clean without harsh chemicals or pressure washing.</p></div></article>
+    <article><img src="img/bird-guard.webp" alt="Mesh bird guard installed around the edge of solar panels on a tile roof" loading="lazy"><div><h3>Solar bird guards</h3><p>Mesh around the edge of your array keeps pigeons from nesting under the panels.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.calc{background:var(--navy);color:#fff}.calc .lede{color:#b9d0d7}
+.embed{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.embed iframe{display:block;width:100%;min-height:1500px;border:0}
+</style>
+<section class="band calc" id="solar"><div class="wrap">
+  <h2>Instant solar cleaning estimate</h2>
+  <p class="lede">Enter your ZIP code and panel count to see your price and how much cleaner panels could save you. Send it to us and we'll confirm your date.</p>
+  <div class="embed"><iframe src="https://buildingfutures-tools.bfmarketing2010.workers.dev/solar/allure" title="Solar Panel Cleaning Savings Calculator" loading="lazy"></iframe></div>
+</div></section>
+
+<style>
+.com{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.com ul{padding-left:20px;margin:0 0 24px}.com li{margin:6px 0}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.mosaic img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+@media(max-width:820px){.com{grid-template-columns:1fr}}
+</style>
+<section class="band" id="commercial"><div class="wrap com">
+  <div>
+    <h2>Commercial window cleaning</h2>
+    <p class="lede" style="margin-bottom:16px">Your front glass is the first thing customers see. We keep storefronts, offices and building entrances clean so your business looks open and cared for.</p>
+    <ul><li>Storefronts, retail and restaurants</li><li>Office buildings and lobbies</li><li>Medical and professional offices</li><li>One-time cleans or a regular schedule that fits your hours</li></ul>
+    <a class="btn" href="#contact" data-svc="Commercial windows">Request a commercial quote</a>
+  </div>
+  <div class="mosaic">
+    <img src="img/office-tower.webp" alt="Reflective glass office building" loading="lazy">
+    <img src="img/storefront-insurance.webp" alt="Clean storefront windows at a strip center" loading="lazy">
+    <img src="img/office-entrance.webp" alt="Glass entrance of an office building" loading="lazy">
+    <img src="img/office-lobby.webp" alt="Glass lobby doors of an office building" loading="lazy">
+    <img src="img/storefront-clinic.webp" alt="Business storefront glass and doors" loading="lazy">
+    <img src="img/on-the-job.webp" alt="Cleaning restaurant windows with a water-fed pole" loading="lazy">
+  </div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(280px,78%);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}.gal figcaption{padding:10px 14px;font-size:14.5px;color:var(--muted)}
+.galnav{display:flex;gap:8px;margin-left:auto}.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.ghd{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+</style>
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="ghd"><div><h2>Recent work</h2><p class="lede" style="margin:0">A few jobs from around the Valley.</p></div>
+  <div class="galnav"><button type="button" id="gPrev" aria-label="Previous photo">&#8249;</button><button type="button" id="gNext" aria-label="Next photo">&#8250;</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photos of recent work">
+    <figure><img src="img/solar-before-after.webp" alt="Solar panels before and after cleaning" loading="lazy"><figcaption>Solar panels, before and after</figcaption></figure>
+    <figure><img src="img/solar-cleaning.webp" alt="Cleaning solar panels on a tile roof with a soft brush pole" loading="lazy"><figcaption>Solar cleaning on a tile roof</figcaption></figure>
+    <figure><img src="img/bird-guard.webp" alt="Bird guard mesh around solar panels" loading="lazy"><figcaption>Bird guard install</figcaption></figure>
+    <figure><img src="img/patio-doors.webp" alt="Clean glass patio doors" loading="lazy"><figcaption>Patio sliders</figcaption></figure>
+    <figure><img src="img/glass-garage-door.webp" alt="Clean glass garage door" loading="lazy"><figcaption>Glass garage door</figcaption></figure>
+    <figure><img src="img/interior-glass.webp" alt="Clean interior glass wall with black frames" loading="lazy"><figcaption>Interior glass walls</figcaption></figure>
+    <figure><img src="img/office-tower.webp" alt="Reflective office building glass" loading="lazy"><figcaption>Office building glass</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.rev{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap about">
+  <div>
+    <h2>Local, owner-run and easy to reach</h2>
+    <p>Allure Window Cleaning is owned by Jeremy and Hannah Young and has been an Arizona business since 2015. When you call or text, you talk to the people who do the work. <span class="tbd">Add a sentence or two from Jeremy: how he started and whether he's insured.</span></p>
+    <p style="color:var(--muted)">Serving <span class="tbd">San Tan Valley, Queen Creek, Gilbert, Mesa, Chandler</span> and nearby.</p>
+  </div>
+  <div class="rev"><h3>What customers say</h3><p style="font:700 28px 'Josefin Sans',sans-serif;margin:0 0 4px;color:var(--teal)">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0</p><p style="margin:0 0 14px">From 34 reviews on Google</p><a class="btn" href="https://maps.google.com/?cid=8590867849072351156">Read them on Google</a></div>
+</div></section>
+
+<style>
+.rvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rvs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column}
+.rvs .st{color:#f5b301;letter-spacing:2px;font-size:18px}.rvs blockquote{margin:10px 0 14px;font-size:16px;flex:1}
+.rvs figcaption{font-weight:600;font-size:14.5px}.rvs figcaption a{color:var(--muted);font-weight:400}
+@media(max-width:700px){.rvs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reviews"><div class="wrap">
+  <h2>Reviews from Google</h2>
+  <p class="lede">Homeowners, businesses and real estate pros across the Valley.</p>
+  <div class="rvs"><figure><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;The windows look absolutely spotless, cleaner than I&rsquo;ve ever seen them. The attention to detail was incredible, and they took the time to make sure every window inside and out was sparkling. &hellip; It honestly feels like I have brand-new windows.&rdquo;</blockquote><figcaption>Heather S. &middot; <a href="https://share.google/EXKjpAlrPGojVOBfL">Google review</a></figcaption></figure><figure><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;I recently called Jeremy with Allure Window Cleaning to help a customer who needed their skylights cleaned, and I couldn&rsquo;t be more impressed. Jeremy came out the very next day &hellip; his pricing was very fair and competitive.&rdquo;</blockquote><figcaption>Kari &middot; <a href="https://share.google/SQ2aITloAn65uCs05">Google review</a></figcaption></figure><figure><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;I was referred to Allure Window Cleaning by my realtor when I was getting my home ready for sale. &hellip; he got back to me right away and squeezed me in. I can&rsquo;t remember the last time my windows were so clean and the cost is so affordable.&rdquo;</blockquote><figcaption>Cat D. &middot; <a href="https://share.google/RMhSg8bqU0WBUWBNI">Google review</a></figcaption></figure><figure><div class="st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;We use Jeremy with Allure Window Cleaning regularly, and we couldn&rsquo;t be happier! He consistently does an amazing job, leaving our windows and sliding glass doors sparkling clean. &hellip; Jeremy is kind, honest, and professional.&rdquo;</blockquote><figcaption>W. Scott L. &middot; <a href="https://share.google/5zqruzhQ6UypdarPM">Google review</a></figcaption></figure></div>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
+.faq p{color:var(--muted);margin:10px 0 0;max-width:70ch}
+</style>
+<section class="band faq" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Common questions</h2>
+  <details><summary>Why clean solar panels in Arizona?</summary><p>Desert dust, pollen and bird droppings build up on panels and block sunlight, and our rain is too light and too rare to wash them off. Clean panels can produce more of the power you paid for.</p></details>
+  <details><summary>How do you clean solar panels?</summary><p>We use a soft brush and purified water on a pole, without harsh chemicals or pressure washers that can damage panels or seals.</p></details>
+  <details><summary>What are solar bird guards?</summary><p>A sturdy mesh installed around the edge of your solar array. It keeps pigeons and other birds from nesting under the panels, where they leave droppings and debris and can damage wiring.</p></details>
+  <details><summary>Do you clean commercial buildings on a schedule?</summary><p>Yes. Many businesses book a regular cleaning so their storefront always looks its best. Tell us how often and we'll set a schedule around your hours.</p></details>
+  <details><summary>Do you clean inside windows and screens too?</summary><p><span class="tbd">Jeremy to confirm what's included in a standard window cleaning: inside, outside, screens, tracks.</span></p></details>
+</div></section>
+
+<style>
+.ct{background:var(--navy);color:#fff}.ct .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.ct .lede{color:#b9d0d7}
+form{display:grid;gap:14px;background:#0f2836;border:1px solid #23495a;border-radius:14px;padding:clamp(18px,3vw,28px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1px solid #2f5a6a;background:#0b1f2a;color:#fff;min-height:46px}
+.cons{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-weight:400!important;font-size:13.5px!important;color:#c3d6dc;line-height:1.5}
+.cons input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--teal)}
+.cons a{color:var(--teal)}#fMsg{font-weight:600;min-height:1.4em;margin:0}
+.ctinfo p{margin:0 0 6px}.ctinfo b{display:block;margin-top:16px;color:var(--teal);font-weight:600}
+@media(max-width:820px){.ct .grid{grid-template-columns:1fr}}@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contact"><div class="wrap grid">
+  <div class="ctinfo">
+    <h2>Get a quote</h2>
+    <p class="lede">Tell us what you need cleaned. We usually reply the same day.</p>
+    <b>Call or text</b><p><a href="tel:+14804664253">(480) 466-4253</a></p>
+    <b>Email</b><p><a href="mailto:allurewindowsaz@gmail.com">allurewindowsaz@gmail.com</a></p>
+    <b>Hours</b><p>Monday to Friday, 8am to 5pm</p>
+    <b>Based in</b><p>San Tan Valley, AZ 85140</p>
+  </div>
+  <form id="qForm" novalidate>
+    <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+    <div class="two"><label>Email<input name="email" type="email" autocomplete="email"></label><label>City or ZIP<input name="city" autocomplete="postal-code"></label></div>
+    <label>What do you need?<select name="service" id="fSvc"><option>Residential windows</option><option>Commercial windows</option><option>Solar panel cleaning</option><option>Solar bird guards</option><option>Something else</option></select></label>
+    <label>Details<textarea name="details" id="fDetails" rows="3" placeholder="Number of windows or panels, one or two stories, best days"></textarea></label>
+    <label class="cons"><input type="checkbox" name="sms_service"><span>I agree to receive text messages from Allure Window Cleaning, LLC about my quote, appointments and service updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
+    <label class="cons"><input type="checkbox" name="sms_promo"><span>I agree to receive occasional promotional texts from Allure Window Cleaning, LLC, such as seasonal specials. Up to <span class="tbd">4</span> messages a month. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</span></label>
+    <button class="btn" type="submit">Send my request</button>
+    <p id="fMsg" role="status"></p>
+  </form>
+</div></section>
+
+<style>
+.ft{background:#071219;color:#9fb4bf;font-size:14.5px}.ft .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:26px max(5vw,16px)}
+.ft a{color:#cfe3e8}.ft .sp{margin-left:auto}
+</style>
+<footer class="ft"><div class="wrap">
+  <span>&copy; <span id="yr">2026</span> Allure Window Cleaning, LLC &middot; San Tan Valley, AZ</span>
+  <span>(480) 466-4253</span>
+  <a href="https://maps.google.com/?cid=8590867849072351156">Google</a><a href="https://www.yelp.com/biz/allure-window-cleaning-queen-creek-4">Yelp</a><a href="https://www.facebook.com/Allurewindowcleaning/">Facebook</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+  <span class="sp">Website by <a href="https://buildingfuturesai.com">Building Futures AI</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hd=document.querySelector('.hd'),mb=$('mBtn');
+mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+$('mnav').addEventListener('click',e=>{if(e.target.closest('a')){hd.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hd.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{$('fSvc').value=a.dataset.svc}));
+const g=$('gal'),step=d=>g.scrollBy({left:d*(g.querySelector('figure').offsetWidth+14),behavior:'smooth'});
+$('gPrev').addEventListener('click',()=>step(-1));$('gNext').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('yr').textContent=new Date().getFullYear();
+$('qForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.phone.value.trim()){$('fMsg').textContent='Please add your name and phone number.';return}
+  $('fMsg').textContent='Preview only: this form gets connected to Jeremy’s CRM before launch.'});
+}
+</script>
+</body>
+</html>
