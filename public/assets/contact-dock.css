@@ -1,0 +1,81 @@
+/* Contact dock (adapted from the Building Futures contact-dock component).
+   Under 900px: full-width bar along the bottom. 900px+: docked bottom-right with a welcome bubble.
+   Reuse: change the colors below, the badge image and the links in the markup. */
+.cd-dock {
+  --cd-bar: #0b1b27;      /* navy */
+  --cd-hover: #163447;
+  --cd-accent: #41bfb4;   /* teal */
+  --cd-accent-ink: #06231f;
+  --cd-accent-hover: #5fd0c6;
+  font-family: Inter, system-ui, sans-serif;
+}
+.cd-dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- Bar (phones by default) ---------- */
+.cd-dock__bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  display: flex; align-items: stretch;
+  background: var(--cd-bar);
+  border-top: 3px solid var(--cd-accent);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 16px rgba(11, 27, 39, .3);
+}
+.cd-dock__badge {
+  position: absolute; bottom: calc(100% - 14px); left: 50%; transform: translateX(-50%);
+  width: 46px; height: 46px; padding: 6px; box-sizing: border-box;
+  background: var(--cd-bar); border: 3px solid var(--cd-accent); border-radius: 50%;
+  pointer-events: none;
+}
+.cd-dock__btn {
+  flex: 1 1 0; min-height: 62px; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  text-align: center; line-height: 1.15; padding: 4px 6px;
+  border: 0; border-right: 1px solid rgba(255, 255, 255, .12);
+  background: none; font-family: inherit; cursor: pointer;
+}
+.cd-dock__btn:last-child { border-right: 0; }
+.cd-dock__btn:hover, .cd-dock__btn:active { background: var(--cd-hover); }
+.cd-dock__btn:focus-visible { outline: 3px solid var(--cd-accent); outline-offset: -3px; }
+.cd-dock__btn--primary { flex: 1.5 1 0; background: var(--cd-accent); color: var(--cd-accent-ink); }
+.cd-dock__btn--primary:hover, .cd-dock__btn--primary:active { background: var(--cd-accent-hover); }
+body.has-cd-dock { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+.cd-dock__bubble { display: none; }
+
+/* ---------- Computers ---------- */
+@media (min-width: 900px) {
+  body.has-cd-dock { padding-bottom: 0; }
+  .cd-dock__bar {
+    left: auto; right: 24px; width: 400px;
+    border-top: 0; border-radius: 12px 12px 0 0;
+    box-shadow: 0 -6px 24px rgba(11, 27, 39, .35);
+  }
+  .cd-dock__btn:first-of-type { border-top-left-radius: 12px; }
+  .cd-dock__btn:last-child { border-top-right-radius: 12px; }
+  .cd-dock__btn { min-height: 64px; }
+  .cd-dock__badge { left: 18px; transform: none; }
+
+  .cd-dock__bubble:not([hidden]) {
+    position: fixed; right: 24px; bottom: 84px; z-index: 901;
+    display: flex; flex-direction: column; gap: 2px;
+    width: 260px; padding: 12px 34px 12px 14px;
+    background: #fff; color: var(--cd-bar);
+    border: 2px solid var(--cd-accent); border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(11, 27, 39, .2);
+    font-size: 14px; line-height: 1.35;
+    animation: cd-pop .2s ease-out;
+  }
+  .cd-dock__bubble strong { font-size: 15px; }
+  .cd-dock__bubble::after {
+    content: ""; position: absolute; bottom: -9px; left: 34px; width: 14px; height: 14px;
+    background: #fff; border-right: 2px solid var(--cd-accent); border-bottom: 2px solid var(--cd-accent);
+    transform: rotate(45deg);
+  }
+  .cd-dock__bubble-close {
+    position: absolute; top: 4px; right: 6px; width: 26px; height: 26px;
+    border: 0; background: none; font-size: 20px; line-height: 1; color: #1f8f85; cursor: pointer;
+  }
+  @keyframes cd-pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .cd-dock__bubble { animation: none !important; } }
