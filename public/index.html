@@ -1317,11 +1317,11 @@ const DEFAULT_CONFIG = {
   webhookUrl: '',  // Set to GHL or form webhook URL
 
   // ── Pricing ──
-  pricePerPanel: 8,            // $ per panel per cleaning
-  twoStoryAdder: 50,           // Extra $ for 2-story homes
-  minPrice: 150,               // Minimum charge per cleaning visit
+  pricePerPanel: 5,            // $ per panel, 1-story home (Jeremy, Dec 2026)
+  pricePerPanel2: 10,          // $ per panel, 2-story home (Jeremy, Dec 2026)
+  minPrice: 100,               // Minimum charge per solar cleaning (Jeremy, Dec 2026)
   cleaningsPerYear: 2,         // Recommended cleanings/year
-  multiCleanDiscount: 10,      // % discount for annual plan
+  multiCleanDiscount: 0,       // % discount for 2+ cleanings/yr (none confirmed yet)
 
   // ── Region / Energy ──
   regionName: 'Arizona',
@@ -2046,8 +2046,8 @@ function calculate() {
   const billWastePercent = monthlyBill > 0 ? ((monthlyMoneyLost / monthlyBill) * 100).toFixed(0) : 0;
 
   // Per-panel pricing with story surcharge
-  let cleaningCost = numPanels * CONFIG.pricePerPanel;
-  if (stories >= 2) cleaningCost += CONFIG.twoStoryAdder;
+  const panelRate = stories >= 2 ? CONFIG.pricePerPanel2 : CONFIG.pricePerPanel;
+  let cleaningCost = numPanels * panelRate;
   cleaningCost = Math.max(cleaningCost, CONFIG.minPrice); // enforce minimum
   const cleaningsPerYear = CONFIG.cleaningsPerYear;
   const discount = cleaningsPerYear > 1 ? (CONFIG.multiCleanDiscount / 100) : 0;
@@ -2116,7 +2116,7 @@ function calculate() {
         <div class="result-card highlight">
           <div class="rc-label">Cleaning Cost</div>
           <div class="rc-value">~$${cleaningCost.toFixed(0)}</div>
-          <div class="rc-detail">${numPanels} panels${stories >= 2 ? ' • 2-story (+$' + CONFIG.twoStoryAdder + ')' : ' • 1-story'}</div>
+          <div class="rc-detail">${numPanels} panels × $${panelRate} • ${stories >= 2 ? '2-story' : '1-story'}${cleaningCost === CONFIG.minPrice && numPanels * panelRate < CONFIG.minPrice ? ' • $' + CONFIG.minPrice + ' minimum' : ''}</div>
         </div>
         <div class="result-card highlight">
           <div class="rc-label">Net Annual Savings</div>
