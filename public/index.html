@@ -108,12 +108,2436 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <style>
 .calc{background:var(--navy);color:#fff}.calc .lede{color:#b9d0d7}
 .embed{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.embed iframe{display:block;width:100%;height:1500px;border:0;transition:height .25s ease}
 </style>
 <section class="band calc" id="solar"><div class="wrap">
   <h2>Instant solar cleaning estimate</h2>
   <p class="lede">Enter your ZIP code and panel count to see your price and how much cleaner panels could save you. Send it to us and we'll confirm your date.</p>
-  <div class="embed"><iframe src="https://buildingfutures-tools.bfmarketing2010.workers.dev/solar/allure" title="Solar Panel Cleaning Savings Calculator" loading="lazy"></iframe></div>
+  <div class="embed">
+<style>
+  #solarCalc { background: var(--desert-sand); color: var(--gray-800); font: 16px/1.6 Inter, system-ui, sans-serif; text-align: left; }
+  :where(#solarCalc .calculator-wrapper, #solarCalc .calculator-wrapper *) { margin: 0; padding: 0; }
+  #solarCalc .calc-header .powered-by { display: none; }
+  #solarCalc .calc-header h3 { text-wrap: balance; }
+  #solarCalc .book-box { background: linear-gradient(135deg, var(--desert-sand), var(--desert-warm)); border: 1px solid rgba(247,166,27,0.2); border-radius: var(--radius); padding: 20px; text-align: center; }
+  #solarCalc .book-box p { font-size: 0.9rem; color: var(--earth-light); margin: 6px 0 14px; }
+  #solarCalc .book-box .cbtn-cta { width: 100%; }
+
+  /* ═══════════════════════════════════════════════════════
+     WORDPRESS THEME ISOLATION RESET
+     Prevents theme CSS (especially Bootstrap-based themes
+     like Offline Sharks) from overriding icon/SVG sizing.
+     ═══════════════════════════════════════════════════════ */
+  .calculator-wrapper svg,
+  .calculator-wrapper img.emoji,
+  .calculator-wrapper img.wp-smiley {
+    width: auto !important;
+    height: 1em !important;
+    max-width: none !important;
+    display: inline !important;
+    vertical-align: -0.1em !important;
+    box-sizing: content-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  /* Sun icon SVG in the header — slightly larger */
+  .calculator-wrapper .sun-icon svg {
+    width: 38px !important;
+    height: 38px !important;
+    display: block !important;
+    vertical-align: baseline !important;
+  }
+  /* Emoji characters used as icons (🏜️ ☀️ ⚡ etc.) */
+  .calculator-wrapper .dust-icon,
+  .calculator-wrapper .dc-icon,
+  .calculator-wrapper .story-icon,
+  .calculator-wrapper .nem-header span:first-child {
+    font-size: 1.1rem !important;
+    line-height: 1 !important;
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  /* Reset any global img rules leaking into the calculator */
+  .calculator-wrapper img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  /* Prevent Bootstrap's global box-sizing from breaking layouts */
+  .calculator-wrapper,
+  .calculator-wrapper *,
+  .calculator-wrapper *::before,
+  .calculator-wrapper *::after {
+    box-sizing: border-box;
+  }
+
+  #solarCalc {
+    --sun-gold: #F7A61B;
+    --sun-gold-light: #FFF3DC;
+    --sun-gold-dark: #D4850A;
+    --desert-sand: #FDF6EC;
+    --desert-warm: #F5E6D0;
+    --sky-blue: #1f7f78;
+    --sky-deep: #0b1b27;
+    --earth-brown: #4A3728;
+    --earth-light: #6B5344;
+    --success-green: #2E8B57;
+    --alert-red: #C0392B;
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+
+
+
+  .calculator-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* ─── Header ─── */
+  .calc-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .calc-header .sun-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--sun-gold), var(--sun-gold-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 8px rgba(247,166,27,0.15), 0 0 0 16px rgba(247,166,27,0.06);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 8px rgba(247,166,27,0.15), 0 0 0 16px rgba(247,166,27,0.06); }
+    50% { box-shadow: 0 0 0 12px rgba(247,166,27,0.2), 0 0 0 24px rgba(247,166,27,0.08); }
+  }
+
+  .sun-icon svg { width: 28px; height: 28px; fill: var(--white); }
+
+  .calc-header h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--earth-brown);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .calc-header p {
+    font-size: 0.95rem;
+    color: var(--earth-light);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .calc-header .powered-by {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .powered-by .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--sun-gold);
+  }
+
+  /* ─── Card ─── */
+  .calc-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  /* ─── Steps Bar ─── */
+  .steps-bar {
+    display: flex;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .step-tab {
+    flex: 1;
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .step-tab .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .step-tab.active { color: var(--sky-blue); background: var(--white); }
+  .step-tab.active .step-num { background: var(--sky-blue); color: var(--white); }
+  .step-tab.completed .step-num { background: var(--success-green); color: var(--white); }
+
+  .step-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sky-blue);
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* ─── Form Panels ─── */
+  .form-panel {
+    display: none;
+    padding: 32px 28px;
+    animation: fadeSlideIn 0.35s ease;
+  }
+
+  .form-panel.active { display: block; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--earth-brown);
+    margin-bottom: 4px;
+  }
+
+  .panel-subtitle {
+    font-size: 0.88rem;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+
+  /* ─── Form Fields ─── */
+  .field-group { margin-bottom: 20px; }
+
+  .field-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .field-group label .hint {
+    font-weight: 400;
+    color: var(--gray-400);
+    font-size: 0.78rem;
+  }
+
+  .field-group input,
+  .field-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%239CA3AF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    outline: none;
+    border-color: var(--sky-blue);
+    box-shadow: 0 0 0 3px rgba(31,127,120,0.1);
+  }
+
+  .input-with-unit { position: relative; }
+
+  .input-with-unit .unit {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.82rem;
+    color: var(--gray-400);
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .input-with-unit input { padding-right: 50px; }
+
+  /* ─── Zip Chips ─── */
+  /* ─── Zip Card Grid ─── */
+  .zip-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .zip-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .zip-card:hover { border-color: var(--sky-blue); background: rgba(31,127,120,0.02); }
+  .zip-card.selected {
+    border-color: var(--sky-blue);
+    background: rgba(31,127,120,0.06);
+    box-shadow: 0 0 0 2px rgba(31,127,120,0.15);
+  }
+  .zip-card .zc-zip {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sky-blue);
+    letter-spacing: 0.05em;
+  }
+  .zip-card .zc-area {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .zip-card .zc-dust {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .zip-card .zc-dust.dust-moderate { background: #fef3cd; color: #856404; }
+  .zip-card .zc-dust.dust-high { background: #f8d7da; color: #721c24; }
+  .zip-card .zc-dust.dust-veryhigh { background: #f5c6cb; color: #721c24; }
+  .zip-card.other-zip {
+    border-style: dashed;
+    justify-content: center;
+  }
+  .zip-card.other-zip .zc-zip { font-size: 0.85rem; color: var(--gray-500); }
+  .zip-manual-row {
+    margin-bottom: 10px;
+  }
+  .zip-manual-row label {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+  }
+  /* ─── Zip Code Input ─── */
+  .zip-input-wrapper {
+    position: relative;
+  }
+  .zip-input-wrapper input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-align: center;
+    transition: all 0.2s;
+    background: var(--white);
+  }
+  .zip-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--sky-blue);
+    box-shadow: 0 0 0 3px rgba(31,127,120,0.1);
+  }
+  .zip-input-wrapper input.zip-valid {
+    border-color: var(--success-green);
+    box-shadow: 0 0 0 3px rgba(46,139,87,0.1);
+  }
+  .zip-input-wrapper input.zip-known {
+    border-color: var(--sun-gold);
+    box-shadow: 0 0 0 3px rgba(247,166,27,0.15);
+  }
+  .zip-status {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    min-height: 20px;
+    transition: all 0.2s;
+  }
+  .zip-status .zip-match {
+    color: var(--sun-gold-dark);
+    font-weight: 600;
+  }
+  .zip-status .zip-ok {
+    color: var(--success-green);
+    font-weight: 500;
+  }
+  .zip-status .zip-error {
+    color: var(--alert-red);
+    font-weight: 500;
+  }
+
+  #btnStep2:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .dust-indicator {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--sun-gold-light), rgba(247,166,27,0.08));
+    border: 1px solid rgba(247,166,27,0.2);
+  }
+
+  .dust-indicator.visible { display: flex; gap: 10px; align-items: flex-start; }
+  .dust-indicator .dust-icon { flex-shrink: 0; font-size: 1.2rem; margin-top: 1px; }
+  .dust-indicator .dust-text { font-size: 0.82rem; color: var(--earth-brown); line-height: 1.5; }
+  .dust-indicator .dust-text strong { color: var(--sun-gold-dark); }
+
+  .size-helper {
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    font-size: 0.78rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  .size-helper strong { color: var(--sky-blue); }
+
+  /* ─── Story Picker ─── */
+  .story-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .story-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 10px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gray-600);
+  }
+  .story-btn:hover { border-color: var(--sky-blue); background: rgba(31,127,120,0.03); }
+  .story-btn.selected {
+    border-color: var(--sky-blue);
+    background: rgba(31,127,120,0.06);
+    box-shadow: 0 0 0 2px rgba(31,127,120,0.15);
+    color: var(--sky-blue);
+  }
+  .story-btn .story-icon { font-size: 1.4rem; }
+
+  /* ─── Buttons ─── */
+  .cbtn-row { display: flex; gap: 12px; margin-top: 28px; }
+
+  .cbtn {
+    padding: 13px 28px;
+    border-radius: var(--radius);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cbtn-primary {
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-deep));
+    color: var(--white);
+    flex: 1;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(31,127,120,0.25);
+  }
+
+  .cbtn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(31,127,120,0.35); }
+
+  .cbtn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    padding: 13px 20px;
+  }
+
+  .cbtn-secondary:hover { background: var(--gray-200); }
+
+  .cbtn-cta {
+    background: linear-gradient(135deg, var(--sun-gold), var(--sun-gold-dark));
+    color: var(--white);
+    flex: 1;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(247,166,27,0.3);
+    font-size: 0.95rem;
+    padding: 15px 28px;
+  }
+
+  .cbtn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(247,166,27,0.4); }
+
+  .cbtn-download {
+    background: var(--white);
+    border: 1.5px solid var(--sky-blue);
+    color: var(--sky-blue);
+    flex: 1;
+    justify-content: center;
+    font-size: 0.88rem;
+    padding: 13px 20px;
+  }
+
+  .cbtn-download:hover { background: rgba(31,127,120,0.04); }
+
+  /* ─── Results ─── */
+  .results-hero {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(160deg, var(--sky-deep), var(--sky-blue));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .results-hero::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(247,166,27,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .results-hero .label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .results-hero .big-number {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .results-hero .big-number .per-year {
+    font-size: 0.4em;
+    font-weight: 400;
+    opacity: 0.7;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  .results-hero .tagline { font-size: 0.88rem; opacity: 0.8; margin-top: 6px; }
+
+  .results-body { padding: 24px 28px 32px; }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .result-card {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+  }
+
+  .result-card .rc-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .result-card .rc-value { font-size: 1.3rem; font-weight: 700; color: var(--gray-800); }
+  .result-card .rc-detail { font-size: 0.75rem; color: var(--gray-400); margin-top: 2px; }
+
+  .result-card.highlight {
+    background: linear-gradient(135deg, rgba(46,139,87,0.06), rgba(46,139,87,0.02));
+    border-color: rgba(46,139,87,0.2);
+  }
+
+  .result-card.highlight .rc-value { color: var(--success-green); }
+
+  .result-card.alert {
+    background: linear-gradient(135deg, rgba(192,57,43,0.06), rgba(192,57,43,0.02));
+    border-color: rgba(192,57,43,0.2);
+  }
+
+  .result-card.alert .rc-value { color: var(--alert-red); }
+
+  /* Efficiency Bar */
+  .efficiency-section { margin-bottom: 24px; }
+  .efficiency-section .eff-title { font-size: 0.82rem; font-weight: 600; color: var(--gray-600); margin-bottom: 10px; }
+
+  .eff-bar-wrapper {
+    height: 28px;
+    background: var(--gray-100);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .eff-bar-clean {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-green), #3CB371);
+    border-radius: 14px 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--white);
+    transition: width 0.8s ease;
+  }
+
+  .eff-bar-lost {
+    height: 100%;
+    background: linear-gradient(90deg, #E8A838, var(--alert-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--white);
+    border-radius: 0 14px 14px 0;
+    transition: width 0.8s ease;
+  }
+
+  .eff-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: var(--gray-400);
+  }
+
+  .eff-bar-labels span:first-child { color: var(--success-green); font-weight: 600; }
+  .eff-bar-labels span:last-child { color: var(--alert-red); font-weight: 600; }
+
+  .dust-context {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--sun-gold-light), rgba(247,166,27,0.05));
+    border: 1px solid rgba(247,166,27,0.15);
+    margin-bottom: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .dust-context .dc-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .dust-context .dc-text { font-size: 0.82rem; color: var(--earth-brown); line-height: 1.5; }
+  .dust-context .dc-text strong { color: var(--sun-gold-dark); }
+
+  /* ROI Table */
+  .roi-table-section { margin-bottom: 24px; }
+  .roi-table-section .rt-title { font-size: 0.82rem; font-weight: 600; color: var(--gray-600); margin-bottom: 10px; }
+
+  .roi-mini-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+
+  .roi-mini-table thead th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--gray-200);
+    color: var(--gray-400);
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .roi-mini-table tbody td { padding: 8px 10px; border-bottom: 1px solid var(--gray-100); color: var(--gray-600); }
+  .roi-mini-table tbody tr:last-child td { border-bottom: none; }
+  .roi-mini-table .money-pos { color: var(--success-green); font-weight: 600; }
+  .roi-mini-table .money-neg { color: var(--alert-red); font-weight: 600; }
+
+  .disclaimer {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    line-height: 1.5;
+    padding: 14px 16px;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .sources-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    cursor: pointer;
+    margin-top: 8px;
+    padding: 4px 0;
+    border: none;
+    background: none;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  .sources-toggle:hover { color: var(--sky-blue); }
+
+  .sources-content {
+    display: none;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--gray-50);
+    border-radius: 8px;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    line-height: 1.6;
+  }
+
+  .sources-content.open { display: block; }
+
+  .cta-separator {
+    text-align: center;
+    margin: 24px 0 20px;
+    position: relative;
+  }
+
+  .cta-separator::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: var(--gray-200);
+  }
+
+  .cta-separator span {
+    position: relative;
+    background: var(--white);
+    padding: 0 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── Lead Capture ─── */
+  .lead-capture {
+    background: linear-gradient(135deg, var(--desert-sand), var(--desert-warm));
+    border: 1px solid rgba(247,166,27,0.15);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .lead-capture .lc-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--earth-brown);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lead-capture .lc-sub {
+    font-size: 0.82rem;
+    color: var(--earth-light);
+    margin-bottom: 16px;
+  }
+
+  .lead-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .lead-capture input[type="text"],
+  .lead-capture input[type="email"],
+  .lead-capture input[type="tel"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid rgba(247,166,27,0.2);
+    border-radius: var(--radius);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+
+  .lead-capture input:focus {
+    outline: none;
+    border-color: var(--sun-gold);
+    box-shadow: 0 0 0 3px rgba(247,166,27,0.1);
+  }
+
+  /* ─── Checkbox ─── */
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 16px;
+    cursor: pointer;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-top: 1px;
+    accent-color: var(--sun-gold);
+    cursor: pointer;
+  }
+
+  .checkbox-row .cb-label {
+    font-size: 0.85rem;
+    color: var(--earth-brown);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .checkbox-row .cb-label strong { color: var(--sun-gold-dark); }
+
+  .lead-capture .cbtn-cta { width: 100%; margin-bottom: 8px; }
+
+  /* ─── Address Autocomplete ─── */
+  .address-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--gray-200);
+  }
+  .address-group label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .address-group .hint {
+    font-weight: 400;
+    color: var(--gray-400);
+    font-size: 0.8rem;
+  }
+  .address-group input {
+    width: 100%;
+    padding: 12px 14px 12px 38px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.92rem;
+    transition: border-color 0.2s;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'%3E%3C/path%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3C/svg%3E") no-repeat 12px center;
+    background-size: 16px;
+  }
+  .address-group input:focus {
+    outline: none;
+    border-color: var(--sun-gold);
+    box-shadow: 0 0 0 3px rgba(247,166,27,0.1);
+  }
+  .address-group .optional-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--sky-blue);
+    background: rgba(31,127,120,0.08);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  /* Google Places dropdown styling */
+  .pac-container {
+    border-radius: 10px !important;
+    border: 1.5px solid var(--gray-200) !important;
+    box-shadow: var(--shadow-lg) !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    margin-top: 4px !important;
+  }
+  .pac-item { padding: 8px 14px !important; font-size: 0.88rem !important; }
+  .pac-item:hover { background: var(--sun-gold-light) !important; }
+  .pac-icon { display: none !important; }
+
+  /* ─── Satellite Map in Results ─── */
+  .map-section {
+    margin: 20px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--gray-100);
+    background: var(--gray-50);
+  }
+  .map-section .map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .map-section .map-header .map-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .map-view-toggle {
+    display: flex;
+    gap: 4px;
+  }
+  .map-view-toggle button {
+    padding: 5px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    background: var(--white);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .map-view-toggle button.active {
+    background: var(--sky-blue);
+    color: var(--white);
+    border-color: var(--sky-blue);
+  }
+  .map-view-toggle button:hover:not(.active) {
+    border-color: var(--sky-blue);
+    color: var(--sky-blue);
+  }
+  #propertyMap {
+    width: 100%;
+    height: 280px;
+  }
+  .map-address-bar {
+    padding: 8px 16px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    font-size: 0.78rem;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .map-address-bar .addr { color: var(--gray-600); font-weight: 500; }
+
+  .cbtn-row-results {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* ─── Success ─── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 24px 20px;
+    animation: fadeSlideIn 0.4s ease;
+  }
+
+  .success-msg.visible { display: block; }
+
+  .success-msg .check-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--success-green), #3CB371);
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-msg .check-circle svg { width: 28px; height: 28px; stroke: var(--white); fill: none; }
+
+  .success-msg h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.2rem;
+    color: var(--earth-brown);
+    margin-bottom: 6px;
+  }
+
+  .success-msg p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.5; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    .calculator-wrapper { padding: 16px 10px 40px; }
+    .form-panel { padding: 24px 18px; }
+    .results-body { padding: 20px 18px 28px; }
+    .results-grid { grid-template-columns: 1fr; }
+    /* zip input already responsive */
+    .lead-row { grid-template-columns: 1fr; }
+    .step-tab { padding: 12px 6px; gap: 4px; }
+    .step-tab .step-label { display: none; }
+    .cbtn-row-results { flex-direction: column; }
+    .admin-row { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 601px) {
+    .step-tab .step-label-short { display: none; }
+  }
+</style>
+<div id="solarCalc">
+<div class="calculator-wrapper">
+  <div class="calc-header">
+    <div class="sun-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41M12 6a6 6 0 100 12 6 6 0 000-12z"/></svg>
+    </div>
+    <h3>Are Dirty Panels Costing You Money?</h3>
+    <p>Find out how much energy and money you could be losing — and how fast a professional cleaning pays for itself.</p>
+    <div class="powered-by">
+      <span class="dot"></span> Powered by <span id="headerBizName">Allure Window Cleaning</span>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <div class="steps-bar">
+      <div class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Your Location</span>
+        <span class="step-label-short">Location</span>
+      </div>
+      <div class="step-tab" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label">Your System</span>
+        <span class="step-label-short">System</span>
+      </div>
+      <div class="step-tab" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label">Your Savings</span>
+        <span class="step-label-short">Results</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-panel active" id="panel-1">
+      <h2 class="panel-title">Where are your solar panels?</h2>
+      <p class="panel-subtitle">Select your area or enter any zip code. We'll calculate local dust levels and energy rates.</p>
+
+      <div class="zip-card-grid" id="zipCardGrid">
+        <!-- Populated dynamically from CONFIG.zipCodes -->
+      </div>
+
+      <div class="zip-manual-row" id="zipManualRow" style="display:none;">
+        <label>Enter your zip code</label>
+        <div class="zip-input-wrapper">
+          <input type="text" id="zipInput" placeholder="Enter your 5-digit zip code" maxlength="5" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code">
+          <div class="zip-status" id="zipStatus"></div>
+        </div>
+      </div>
+
+      <div class="dust-indicator" id="dustIndicator">
+        <span class="dust-icon">🏜️</span>
+        <div class="dust-text" id="dustText"></div>
+      </div>
+
+      <!-- Optional Address Autocomplete (requires Google Maps API key) -->
+      <div class="address-group" id="addressGroup" style="display:none;">
+        <label>Enter your address <span class="optional-badge">Optional</span>
+          <span class="hint">— we'll show a satellite view of your property</span>
+        </label>
+        <input type="text" id="addressInput" placeholder="Start typing your address..." autocomplete="off">
+      </div>
+
+      <div class="cbtn-row">
+        <button class="cbtn cbtn-primary" id="btnStep2" onclick="goToStep(2)" disabled>Next: Your System →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-panel" id="panel-2">
+      <h2 class="panel-title">Tell us about your solar system</h2>
+      <p class="panel-subtitle">Don't worry about exact numbers — estimates work great.</p>
+
+      <div class="field-group">
+        <label>How many solar panels do you have?</label>
+        <div class="input-with-unit">
+          <input type="number" id="numPanels" placeholder="e.g. 20" min="1" max="100" step="1" value="20">
+          <span class="unit">panels</span>
+        </div>
+        <div class="size-helper" id="panelHelper">
+          <strong>Not sure?</strong> Count the rectangles on your roof, or check your solar installer's app or original quote. The average home has about 18-22 panels.
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>System Size <span class="hint">— total kilowatts of your solar array</span></label>
+        <div class="input-with-unit">
+          <input type="number" id="systemSize" placeholder="e.g. 7" min="1" max="50" step="0.5" value="7">
+          <span class="unit">kW</span>
+        </div>
+        <div class="size-helper" id="sizeHelper">
+          <strong>Not sure?</strong> A rough estimate: multiply your panel count by 0.38. So 20 panels ≈ 7.6 kW.
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>How many stories is your home?</label>
+        <div class="story-picker" id="storyPicker">
+          <button type="button" class="story-btn selected" data-stories="1" onclick="selectStories(1, this)">
+            <span class="story-icon">🏠</span>
+            <span>1 Story</span>
+          </button>
+          <button type="button" class="story-btn" data-stories="2" onclick="selectStories(2, this)">
+            <span class="story-icon">🏘️</span>
+            <span>2 Story</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Monthly Electric Bill <span class="hint">— what you pay now</span></label>
+        <div class="input-with-unit">
+          <input type="number" id="monthlyBill" placeholder="e.g. 250" min="20" max="1000" step="10" value="250">
+          <span class="unit">$/mo</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>How long since your last panel cleaning?</label>
+        <select id="lastCleaned">
+          <option value="3">About 3 months</option>
+          <option value="6" selected>About 6 months</option>
+          <option value="12">About 1 year</option>
+          <option value="18">About 1.5 years</option>
+          <option value="24">2+ years</option>
+          <option value="0">Never cleaned / Not sure</option>
+        </select>
+      </div>
+
+      <div class="cbtn-row">
+        <button class="cbtn cbtn-secondary" onclick="goToStep(1)">← Back</button>
+        <button class="cbtn cbtn-primary" onclick="calculate()">Calculate My Savings ☀️</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Results -->
+    <div class="form-panel" id="panel-3">
+      <div id="resultsContent" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+// Solar calculator, built into the page (from the Building Futures tools calculator)
+const GOOGLE_MAPS_API_KEY = '';
+window._mapsReady = false;
+function onMapsReady() {}
+window._jspdfReady = false;
+function loadJsPDF() {
+  return new Promise((resolve) => {
+    if (window.jspdf) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';
+    s.onload = () => resolve(); s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+// ═══════════════════════════════════════════
+// CONFIGURABLE SETTINGS (stored in localStorage)
+// ═══════════════════════════════════════════
+const DEFAULT_CONFIG = {
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║  ALLURE WINDOW CLEANING — San Tan Valley / East Valley, AZ  ║
+  // ║  Solar Panel Cleaning ROI Calculator                         ║
+  // ╚══════════════════════════════════════════════════════════════╝
+
+  // ── Business Info ──
+  bizName: 'Allure Window Cleaning',
+  bizPhone: '(480) 466-4253',
+  bizWebsite: 'allurewindowcleaning.com',
+
+  // ── Lead Capture / Webhook ──
+  webhookUrl: '',  // Set to GHL or form webhook URL
+
+  // ── Pricing ──
+  pricePerPanel: 8,            // $ per panel per cleaning
+  twoStoryAdder: 50,           // Extra $ for 2-story homes
+  minPrice: 150,               // Minimum charge per cleaning visit
+  cleaningsPerYear: 2,         // Recommended cleanings/year
+  multiCleanDiscount: 10,      // % discount for annual plan
+
+  // ── Region / Energy ──
+  regionName: 'Arizona',
+  regionClimate: 'desert',
+  regionDustNote: "Arizona's desert climate and construction activity can cause 15-25% efficiency losses without regular maintenance.",
+  elecRate: 0.152,                 // APS average residential rate
+  solarProduction: 1750,           // Excellent AZ sun — 1,750+ kWh/kW/year
+  avgSystemSize: 7,                // Average East Valley system
+
+  // ── Google Maps Bias ──
+  mapBoundsSW: { lat: 33.10, lng: -111.80 },  // SW corner — south of San Tan
+  mapBoundsNE: { lat: 33.55, lng: -111.30 },  // NE corner — past Gold Canyon
+
+  // ── Hyper-Local Zip Codes ──
+  // San Tan Valley, Gold Canyon, Florence & surrounding East Valley
+  zipCodes: {
+    // ── San Tan Valley ──
+    '85140': { area: 'San Tan Valley (West)',     dust: 1.22, label: 'Very High',  note: 'High construction activity near LG battery plant & Ironwood corridor' },
+    '85142': { area: 'San Tan Valley E / Queen Creek',dust: 1.18, label: 'High',       note: 'Active residential development & unpaved roads' },
+    '85143': { area: 'San Tan Valley / Florence', dust: 1.20, label: 'Very High',  note: 'Open desert terrain & nearby agricultural dust' },
+
+    // ── Gold Canyon / Apache Junction ──
+    '85118': { area: 'Gold Canyon / AJ',          dust: 1.14, label: 'High',       note: 'Desert terrain with seasonal monsoon debris' },
+    '85119': { area: 'Florence / Anthem',          dust: 1.15, label: 'High',       note: 'Rapid growth area with ongoing road improvements' },
+    '85120': { area: 'Gold Canyon',                dust: 1.12, label: 'High',       note: 'Desert dust from Superstition Mountain foothills' },
+
+    // ── Queen Creek / East Mesa ──
+    '85212': { area: 'East Mesa (Eastmark)',       dust: 1.08, label: 'Moderate',   note: 'Newer planned community with paved roads but open desert nearby' },
+    '85209': { area: 'East Mesa (Superstition)',   dust: 1.10, label: 'High',       note: 'Desert foothills proximity and seasonal dust storms' },
+    '85295': { area: 'Gilbert (South)',             dust: 1.05, label: 'Moderate',   note: 'Suburban residential with occasional agricultural drift from the south' },
+    '85298': { area: 'Gilbert (Southeast)',         dust: 1.08, label: 'Moderate',   note: 'Edge of development meeting open desert terrain' },
+    '85286': { area: 'Chandler (South)',            dust: 1.02, label: 'Moderate',   note: 'Established suburban — standard Valley pollen and occasional dust' },
+
+    // ── Florence / Casa Grande corridor ──
+    '85132': { area: 'Florence (North)',           dust: 1.22, label: 'Very High',  note: 'Desert terrain with minimal development and open dirt roads' },
+    '85173': { area: 'Superior',                   dust: 1.10, label: 'High',       note: 'Mining area with mineral dust and desert terrain' },
+    '85122': { area: 'Casa Grande (East)',          dust: 1.18, label: 'High',       note: 'Agricultural and desert interface — cotton fields and open terrain' },
+    '85138': { area: 'Maricopa',                   dust: 1.15, label: 'High',       note: 'Rapid development area with desert dust and construction activity' },
+  }
+};
+
+function loadConfig() { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+
+let CONFIG = loadConfig();
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let selectedZip = null;
+let selectedDust = 1.0;
+let selectedDustLabel = '';
+let selectedDustNote = '';
+let selectedArea = '';
+let lastCalcResults = null; // Store for PDF generation
+let userAddress = null; // { formatted_address, lat, lng }
+let propertyMap = null;
+let propertyMarker = null;
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+function init() {
+  buildZipCards();
+  initZipInput();
+  initPanelSync();
+  document.getElementById('headerBizName').textContent = CONFIG.bizName;
+  initAddressAutocomplete();
+
+  // Set region-specific defaults
+  const avgSize = CONFIG.avgSystemSize || 7;
+  const defaultPanels = Math.round(avgSize * 1000 / 380);
+  document.getElementById('systemSize').value = avgSize;
+  document.getElementById('numPanels').value = defaultPanels;
+}
+
+// ═══════════════════════════════════════════
+// ZIP CODE INPUT & DUST AUTO-DETECTION
+// ═══════════════════════════════════════════
+
+// Default dust estimates by climate type (used when zip isn't in the preset list)
+const CLIMATE_DUST_DEFAULTS = {
+  desert:       { dust: 1.15, label: 'High',          note: 'Desert climate with dry conditions and windblown dust' },
+  agricultural: { dust: 1.10, label: 'High',          note: 'Agricultural activity and seasonal dust from nearby farmland' },
+  coastal:      { dust: 0.95, label: 'Moderate',      note: 'Coastal humidity, salt air, and pollen accumulation' },
+  subtropical:  { dust: 0.95, label: 'Moderate',      note: 'Subtropical humidity, pollen, and organic debris buildup' },
+  suburban:     { dust: 0.90, label: 'Moderate',       note: 'Standard suburban environment with seasonal pollen and debris' },
+  urban:        { dust: 0.88, label: 'Low-Moderate',   note: 'Urban setting with moderate air pollution and pollen' },
+  tropical:     { dust: 0.92, label: 'Moderate',       note: 'Tropical humidity, pollen, and organic debris buildup' },
+  mountain:     { dust: 0.85, label: 'Low-Moderate',   note: 'Mountain environment with seasonal pollen and tree debris' },
+  continental:  { dust: 0.90, label: 'Moderate',       note: 'Four-season climate with pollen, dust, and seasonal debris' },
+  humid:        { dust: 0.92, label: 'Moderate',       note: 'Humid climate with pollen, mildew, and organic buildup' },
+  arid:         { dust: 1.12, label: 'High',           note: 'Arid conditions with windblown dust and minimal rainfall' },
+};
+
+// ── Zip-to-State Lookup (by first 3 digits of zip code) ──
+// Each state entry: [stateName, climateType, avgElecRate $/kWh, solarProduction kWh/kW/yr]
+const STATE_DATA = {
+  AL: ['Alabama',        'subtropical', 0.132, 1450],
+  AK: ['Alaska',         'mountain',    0.225, 1050],
+  AZ: ['Arizona',        'desert',      0.152, 1750],
+  AR: ['Arkansas',       'humid',       0.114, 1400],
+  CA: ['California',     'coastal',     0.267, 1650],
+  CO: ['Colorado',       'arid',        0.141, 1650],
+  CT: ['Connecticut',    'continental',  0.252, 1250],
+  DE: ['Delaware',       'continental',  0.145, 1350],
+  FL: ['Florida',        'subtropical', 0.137, 1550],
+  GA: ['Georgia',        'subtropical', 0.130, 1450],
+  HI: ['Hawaii',         'tropical',    0.387, 1600],
+  ID: ['Idaho',          'arid',        0.101, 1500],
+  IL: ['Illinois',       'continental',  0.140, 1300],
+  IN: ['Indiana',        'continental',  0.138, 1250],
+  IA: ['Iowa',           'continental',  0.136, 1350],
+  KS: ['Kansas',         'continental',  0.131, 1500],
+  KY: ['Kentucky',       'humid',       0.118, 1300],
+  LA: ['Louisiana',      'subtropical', 0.107, 1450],
+  ME: ['Maine',          'continental',  0.214, 1200],
+  MD: ['Maryland',       'continental',  0.154, 1350],
+  MA: ['Massachusetts',  'continental',  0.265, 1250],
+  MI: ['Michigan',       'continental',  0.180, 1200],
+  MN: ['Minnesota',      'continental',  0.140, 1300],
+  MS: ['Mississippi',    'subtropical', 0.117, 1450],
+  MO: ['Missouri',       'continental',  0.126, 1400],
+  MT: ['Montana',        'arid',        0.114, 1450],
+  NE: ['Nebraska',       'continental',  0.117, 1450],
+  NV: ['Nevada',         'desert',      0.124, 1750],
+  NH: ['New Hampshire',  'continental',  0.233, 1200],
+  NJ: ['New Jersey',     'continental',  0.172, 1300],
+  NM: ['New Mexico',     'desert',      0.141, 1750],
+  NY: ['New York',       'continental',  0.204, 1200],
+  NC: ['North Carolina', 'subtropical', 0.122, 1400],
+  ND: ['North Dakota',   'continental',  0.115, 1350],
+  OH: ['Ohio',           'continental',  0.141, 1200],
+  OK: ['Oklahoma',       'continental',  0.115, 1500],
+  OR: ['Oregon',         'mountain',    0.118, 1350],
+  PA: ['Pennsylvania',   'continental',  0.160, 1250],
+  RI: ['Rhode Island',   'continental',  0.249, 1250],
+  SC: ['South Carolina', 'subtropical', 0.137, 1450],
+  SD: ['South Dakota',   'continental',  0.127, 1400],
+  TN: ['Tennessee',      'humid',       0.119, 1350],
+  TX: ['Texas',          'arid',        0.133, 1600],
+  UT: ['Utah',           'arid',        0.109, 1650],
+  VT: ['Vermont',        'continental',  0.210, 1200],
+  VA: ['Virginia',       'continental',  0.131, 1350],
+  WA: ['Washington',     'mountain',    0.107, 1200],
+  WV: ['West Virginia',  'continental',  0.126, 1250],
+  WI: ['Wisconsin',      'continental',  0.158, 1250],
+  WY: ['Wyoming',        'arid',        0.108, 1550],
+  DC: ['Washington DC',  'continental',  0.145, 1300],
+};
+
+// Maps first 3 digits of zip to state abbreviation
+// Covers all US zip code ranges
+function zipToState(zip) {
+  const z = parseInt(zip.substring(0, 3));
+  // Territories & special
+  if (z >= 6 && z <= 9)    return 'PR'; // Puerto Rico
+  if (z >= 96 && z <= 96)  return 'AS'; // American Samoa / Pacific
+  // States by zip prefix range
+  if (z >= 10 && z <= 27)  return 'MA';
+  if (z >= 28 && z <= 29)  return 'RI';
+  if (z >= 30 && z <= 38)  return 'NH';
+  if (z >= 39 && z <= 49)  return 'ME';
+  if (z >= 50 && z <= 54)  return 'VT';
+  if (z >= 55 && z <= 59)  return 'MA'; // western MA
+  if (z >= 60 && z <= 69)  return 'CT';
+  if (z >= 70 && z <= 89)  return 'NJ';
+  if (z >= 90 && z <= 99)  return 'NY'; // APO/military or NY overlap
+  if (z >= 100 && z <= 149) return 'NY';
+  if (z >= 150 && z <= 196) return 'PA';
+  if (z >= 197 && z <= 199) return 'DE';
+  if (z >= 200 && z <= 205) return 'DC';
+  if (z >= 206 && z <= 219) return 'MD';
+  if (z >= 220 && z <= 246) return 'VA';
+  if (z >= 247 && z <= 268) return 'WV';
+  if (z >= 270 && z <= 289) return 'NC';
+  if (z >= 290 && z <= 299) return 'SC';
+  if (z >= 300 && z <= 319) return 'GA';
+  if (z >= 320 && z <= 349) return 'FL';
+  if (z >= 350 && z <= 369) return 'AL';
+  if (z >= 370 && z <= 385) return 'TN';
+  if (z >= 386 && z <= 397) return 'MS';
+  if (z >= 400 && z <= 427) return 'KY';
+  if (z >= 430 && z <= 458) return 'OH';
+  if (z >= 460 && z <= 479) return 'IN';
+  if (z >= 480 && z <= 499) return 'MI';
+  if (z >= 500 && z <= 528) return 'IA';
+  if (z >= 530 && z <= 549) return 'WI';
+  if (z >= 550 && z <= 567) return 'MN';
+  if (z >= 570 && z <= 577) return 'SD';
+  if (z >= 580 && z <= 588) return 'ND';
+  if (z >= 590 && z <= 599) return 'MT';
+  if (z >= 600 && z <= 629) return 'IL';
+  if (z >= 630 && z <= 658) return 'MO';
+  if (z >= 660 && z <= 679) return 'KS';
+  if (z >= 680 && z <= 693) return 'NE';
+  if (z >= 700 && z <= 714) return 'LA';
+  if (z >= 716 && z <= 729) return 'AR';
+  if (z >= 730 && z <= 749) return 'OK';
+  if (z >= 750 && z <= 799) return 'TX';
+  if (z >= 800 && z <= 816) return 'CO';
+  if (z >= 820 && z <= 831) return 'WY';
+  if (z >= 832 && z <= 838) return 'ID';
+  if (z >= 840 && z <= 847) return 'UT';
+  if (z >= 850 && z <= 865) return 'AZ';
+  if (z >= 870 && z <= 884) return 'NM';
+  if (z >= 889 && z <= 898) return 'NV';
+  if (z >= 900 && z <= 961) return 'CA';
+  if (z >= 967 && z <= 968) return 'HI';
+  if (z >= 970 && z <= 979) return 'OR';
+  if (z >= 980 && z <= 994) return 'WA';
+  if (z >= 995 && z <= 999) return 'AK';
+  // Catch overlap ranges
+  return null; // Unknown
+}
+
+function getStateInfo(zip) {
+  // First check sub-regions for states with diverse climates
+  const subRegion = getSubRegion(zip);
+  if (subRegion) return subRegion;
+
+  // Fall back to state-level data
+  const stateCode = zipToState(zip);
+  if (!stateCode || !STATE_DATA[stateCode]) return null;
+  const [name, climate, elecRate, solarProd] = STATE_DATA[stateCode];
+  return { stateCode, name, climate, elecRate, solarProd };
+}
+
+// ── Sub-Region Detection ──
+// For states where climate varies significantly by area
+// Returns { stateCode, name, climate, elecRate, solarProd } or null
+function getSubRegion(zip) {
+  const z = parseInt(zip.substring(0, 3));
+
+  // ═══════════ CALIFORNIA ═══════════
+  // CA zips: 900-961
+  if (z >= 900 && z <= 961) {
+    // LA Metro & coastal SoCal (900-928)
+    if (z >= 900 && z <= 918) return { stateCode: 'CA', name: 'Southern California (LA Metro)', climate: 'coastal', elecRate: 0.267, solarProd: 1650 };
+    // Inland Empire / San Bernardino / Riverside (919-928)
+    if (z >= 919 && z <= 928) return { stateCode: 'CA', name: 'Southern California (Inland Empire)', climate: 'arid', elecRate: 0.267, solarProd: 1700 };
+    // Central Valley: Bakersfield, Fresno, Visalia, Merced, Stockton, Modesto (930-939, 932-935, 936-938)
+    if (z >= 930 && z <= 935) return { stateCode: 'CA', name: 'Central California (San Joaquin Valley)', climate: 'agricultural', elecRate: 0.267, solarProd: 1700 };
+    if (z >= 936 && z <= 939) return { stateCode: 'CA', name: 'Central California (Central Valley)', climate: 'agricultural', elecRate: 0.267, solarProd: 1650 };
+    // Central Coast: Santa Barbara, SLO, Monterey (929, 934, 939)
+    // 934 = overlap but primarily Santa Barbara/SLO area handled above
+    if (z === 929) return { stateCode: 'CA', name: 'Central Coast California', climate: 'coastal', elecRate: 0.267, solarProd: 1550 };
+    // Bay Area (940-954)
+    if (z >= 940 && z <= 954) return { stateCode: 'CA', name: 'Northern California (Bay Area)', climate: 'coastal', elecRate: 0.267, solarProd: 1500 };
+    // Sacramento Valley (955-958)
+    if (z >= 955 && z <= 958) return { stateCode: 'CA', name: 'Northern California (Sacramento Valley)', climate: 'agricultural', elecRate: 0.267, solarProd: 1650 };
+    // Far Northern CA / mountain (959-961)
+    if (z >= 959 && z <= 961) return { stateCode: 'CA', name: 'Northern California (Mountain)', climate: 'mountain', elecRate: 0.267, solarProd: 1450 };
+    // Desert: Palm Springs, Imperial Valley, High Desert (CA 922 area is covered in 919-928 above)
+    // Fallback CA
+    return { stateCode: 'CA', name: 'California', climate: 'coastal', elecRate: 0.267, solarProd: 1650 };
+  }
+
+  // ═══════════ TEXAS ═══════════
+  // TX zips: 750-799
+  if (z >= 750 && z <= 799) {
+    // Dallas / Fort Worth metro (750-769)
+    if (z >= 750 && z <= 769) return { stateCode: 'TX', name: 'North Texas (Dallas-Fort Worth)', climate: 'continental', elecRate: 0.133, solarProd: 1550 };
+    // Waco / Central TX (765-769 overlap, 76x)
+    if (z >= 765 && z <= 769) return { stateCode: 'TX', name: 'Central Texas', climate: 'arid', elecRate: 0.133, solarProd: 1600 };
+    // Houston / Gulf Coast (770-778)
+    if (z >= 770 && z <= 778) return { stateCode: 'TX', name: 'Texas Gulf Coast (Houston)', climate: 'subtropical', elecRate: 0.133, solarProd: 1500 };
+    // Corpus Christi / South TX coast (779-785)
+    if (z >= 779 && z <= 785) return { stateCode: 'TX', name: 'South Texas (Coastal)', climate: 'subtropical', elecRate: 0.133, solarProd: 1550 };
+    // San Antonio / Hill Country (780-789 partial)
+    if (z >= 780 && z <= 789) return { stateCode: 'TX', name: 'Central Texas (San Antonio)', climate: 'arid', elecRate: 0.133, solarProd: 1600 };
+    // West Texas / El Paso / Midland-Odessa (790-799)
+    if (z >= 790 && z <= 799) return { stateCode: 'TX', name: 'West Texas', climate: 'desert', elecRate: 0.133, solarProd: 1800 };
+    return { stateCode: 'TX', name: 'Texas', climate: 'arid', elecRate: 0.133, solarProd: 1600 };
+  }
+
+  // ═══════════ FLORIDA ═══════════
+  // FL zips: 320-349
+  if (z >= 320 && z <= 349) {
+    // Jacksonville / North FL (320-322)
+    if (z >= 320 && z <= 322) return { stateCode: 'FL', name: 'North Florida (Jacksonville)', climate: 'subtropical', elecRate: 0.137, solarProd: 1500 };
+    // Tallahassee / Panhandle (323-325)
+    if (z >= 323 && z <= 325) return { stateCode: 'FL', name: 'Florida Panhandle', climate: 'subtropical', elecRate: 0.137, solarProd: 1450 };
+    // Gainesville / North Central FL (326)
+    if (z === 326) return { stateCode: 'FL', name: 'North Central Florida', climate: 'subtropical', elecRate: 0.137, solarProd: 1500 };
+    // Orlando / Central FL (327-329)
+    if (z >= 327 && z <= 329) return { stateCode: 'FL', name: 'Central Florida (Orlando)', climate: 'subtropical', elecRate: 0.137, solarProd: 1550 };
+    // Tampa / St Pete / Gulf Coast (335-337, 346)
+    if ((z >= 335 && z <= 337) || z === 346) return { stateCode: 'FL', name: 'Florida Gulf Coast (Tampa Bay)', climate: 'subtropical', elecRate: 0.137, solarProd: 1550 };
+    // Miami / Fort Lauderdale / South FL (330-334)
+    if (z >= 330 && z <= 334) return { stateCode: 'FL', name: 'South Florida (Miami-Fort Lauderdale)', climate: 'tropical', elecRate: 0.137, solarProd: 1550 };
+    // Fort Myers / Naples / SW FL (338-341)
+    if (z >= 338 && z <= 341) return { stateCode: 'FL', name: 'Southwest Florida (Fort Myers-Naples)', climate: 'tropical', elecRate: 0.137, solarProd: 1550 };
+    // Space Coast / East Central (347-349)
+    if (z >= 347 && z <= 349) return { stateCode: 'FL', name: 'Florida Space Coast', climate: 'subtropical', elecRate: 0.137, solarProd: 1550 };
+    return { stateCode: 'FL', name: 'Florida', climate: 'subtropical', elecRate: 0.137, solarProd: 1550 };
+  }
+
+  // ═══════════ ARIZONA ═══════════
+  // AZ zips: 850-865
+  if (z >= 850 && z <= 865) {
+    // Phoenix metro (850-853, 855)
+    if (z >= 850 && z <= 853 || z === 855) return { stateCode: 'AZ', name: 'Arizona (Phoenix Metro)', climate: 'desert', elecRate: 0.152, solarProd: 1800 };
+    // Tucson (856-857)
+    if (z >= 856 && z <= 857) return { stateCode: 'AZ', name: 'Arizona (Tucson)', climate: 'desert', elecRate: 0.152, solarProd: 1750 };
+    // Flagstaff / Northern AZ (860-861, 863)
+    if (z === 860 || z === 861 || z === 863) return { stateCode: 'AZ', name: 'Northern Arizona (Flagstaff)', climate: 'mountain', elecRate: 0.152, solarProd: 1600 };
+    // Yuma / Western AZ (853, 864-865)
+    if (z >= 864 && z <= 865) return { stateCode: 'AZ', name: 'Western Arizona (Yuma)', climate: 'desert', elecRate: 0.152, solarProd: 1850 };
+    return { stateCode: 'AZ', name: 'Arizona', climate: 'desert', elecRate: 0.152, solarProd: 1750 };
+  }
+
+  // ═══════════ COLORADO ═══════════
+  // CO zips: 800-816
+  if (z >= 800 && z <= 816) {
+    // Denver / Front Range (800-808)
+    if (z >= 800 && z <= 808) return { stateCode: 'CO', name: 'Colorado (Front Range)', climate: 'arid', elecRate: 0.141, solarProd: 1650 };
+    // Western Slope (814-816)
+    if (z >= 814 && z <= 816) return { stateCode: 'CO', name: 'Colorado (Western Slope)', climate: 'mountain', elecRate: 0.141, solarProd: 1600 };
+    // Mountain / ski country (809-813)
+    if (z >= 809 && z <= 813) return { stateCode: 'CO', name: 'Colorado (Mountains)', climate: 'mountain', elecRate: 0.141, solarProd: 1550 };
+    return { stateCode: 'CO', name: 'Colorado', climate: 'arid', elecRate: 0.141, solarProd: 1650 };
+  }
+
+  // ═══════════ NEVADA ═══════════
+  // NV zips: 889-898
+  if (z >= 889 && z <= 898) {
+    // Las Vegas (889-891)
+    if (z >= 889 && z <= 891) return { stateCode: 'NV', name: 'Nevada (Las Vegas)', climate: 'desert', elecRate: 0.124, solarProd: 1800 };
+    // Reno / Northern NV (893-898)
+    if (z >= 893 && z <= 898) return { stateCode: 'NV', name: 'Nevada (Reno-Northern)', climate: 'arid', elecRate: 0.124, solarProd: 1650 };
+    return { stateCode: 'NV', name: 'Nevada', climate: 'desert', elecRate: 0.124, solarProd: 1750 };
+  }
+
+  // ═══════════ WASHINGTON ═══════════
+  // WA zips: 980-994
+  if (z >= 980 && z <= 994) {
+    // Seattle / Puget Sound (980-984)
+    if (z >= 980 && z <= 984) return { stateCode: 'WA', name: 'Washington (Puget Sound)', climate: 'mountain', elecRate: 0.107, solarProd: 1150 };
+    // Eastern WA / Tri-Cities / Spokane (988-994)
+    if (z >= 988 && z <= 994) return { stateCode: 'WA', name: 'Eastern Washington', climate: 'arid', elecRate: 0.107, solarProd: 1400 };
+    return { stateCode: 'WA', name: 'Washington', climate: 'mountain', elecRate: 0.107, solarProd: 1200 };
+  }
+
+  // ═══════════ OREGON ═══════════
+  // OR zips: 970-979
+  if (z >= 970 && z <= 979) {
+    // Portland / Willamette Valley (970-974)
+    if (z >= 970 && z <= 974) return { stateCode: 'OR', name: 'Oregon (Willamette Valley)', climate: 'mountain', elecRate: 0.118, solarProd: 1250 };
+    // Eastern OR / Bend / high desert (975-979)
+    if (z >= 975 && z <= 979) return { stateCode: 'OR', name: 'Eastern Oregon', climate: 'arid', elecRate: 0.118, solarProd: 1450 };
+    return { stateCode: 'OR', name: 'Oregon', climate: 'mountain', elecRate: 0.118, solarProd: 1350 };
+  }
+
+  // No sub-region match — return null to fall through to state-level
+  return null;
+}
+
+// ═══════════════════════════════════════════
+// STORY SELECTOR & PANEL COUNT SYNC
+// ═══════════════════════════════════════════
+let selectedStories = 1;
+
+function selectStories(stories, btnEl) {
+  document.querySelectorAll('.story-btn').forEach(b => b.classList.remove('selected'));
+  btnEl.classList.add('selected');
+  selectedStories = stories;
+}
+
+function initPanelSync() {
+  const panelInput = document.getElementById('numPanels');
+  const sizeInput = document.getElementById('systemSize');
+
+  // When user changes panel count, auto-estimate system size
+  panelInput.addEventListener('input', () => {
+    const panels = parseInt(panelInput.value) || 0;
+    if (panels > 0) {
+      // ~380W per panel average
+      sizeInput.value = (panels * 0.38).toFixed(1);
+    }
+  });
+}
+
+function buildZipCards() {
+  const grid = document.getElementById('zipCardGrid');
+  const zips = CONFIG.zipCodes;
+  const keys = Object.keys(zips);
+  if (keys.length === 0) {
+    // No preset zips — just show the manual input
+    document.getElementById('zipManualRow').style.display = 'block';
+    return;
+  }
+
+  let html = '';
+  keys.forEach(zip => {
+    const z = zips[zip];
+    const dustClass = z.label === 'Very High' ? 'dust-veryhigh' : z.label === 'High' ? 'dust-high' : 'dust-moderate';
+    html += `<div class="zip-card" onclick="selectZipCard('${zip}', this)" data-zip="${zip}">
+      <div class="zc-zip">${zip}</div>
+      <div class="zc-area">${z.area}</div>
+      <div class="zc-dust ${dustClass}">${z.label} Dust</div>
+    </div>`;
+  });
+  // "Other area" card
+  html += `<div class="zip-card other-zip" onclick="showManualZip(this)">
+    <div class="zc-zip">📍 Other Area</div>
+    <div class="zc-area">Enter any zip code</div>
+  </div>`;
+  grid.innerHTML = html;
+}
+
+function selectZipCard(zip, el) {
+  // Deselect all cards
+  document.querySelectorAll('.zip-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+
+  // Hide manual input if it was open
+  document.getElementById('zipManualRow').style.display = 'none';
+
+  // Set the zip input value and trigger processing
+  const input = document.getElementById('zipInput');
+  input.value = zip;
+  processZipCode(zip);
+}
+
+function showManualZip(el) {
+  // Deselect all cards
+  document.querySelectorAll('.zip-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+
+  // Show the manual input
+  document.getElementById('zipManualRow').style.display = 'block';
+  document.getElementById('zipInput').value = '';
+  document.getElementById('zipInput').focus();
+
+  // Reset state
+  selectedZip = null;
+  document.getElementById('btnStep2').disabled = true;
+  document.getElementById('zipStatus').innerHTML = '';
+  document.getElementById('dustIndicator').classList.remove('visible');
+}
+
+function initZipInput() {
+  const input = document.getElementById('zipInput');
+  const status = document.getElementById('zipStatus');
+  const btn = document.getElementById('btnStep2');
+
+  input.addEventListener('input', (e) => {
+    // Only allow digits
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5);
+    const zip = e.target.value;
+
+    if (zip.length < 5) {
+      // Not enough digits yet
+      input.classList.remove('zip-valid', 'zip-known');
+      status.innerHTML = '';
+      selectedZip = null;
+      btn.disabled = true;
+      document.getElementById('dustIndicator').classList.remove('visible');
+      return;
+    }
+
+    // 5 digits entered — look it up
+    processZipCode(zip);
+  });
+
+  // Also handle paste
+  input.addEventListener('paste', () => {
+    setTimeout(() => {
+      input.value = input.value.replace(/\D/g, '').slice(0, 5);
+      if (input.value.length === 5) processZipCode(input.value);
+    }, 10);
+  });
+
+  // Allow Enter key to proceed
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && selectedZip) {
+      e.preventDefault();
+      goToStep(2);
+    }
+  });
+}
+
+function processZipCode(zip) {
+  const input = document.getElementById('zipInput');
+  const status = document.getElementById('zipStatus');
+  const btn = document.getElementById('btnStep2');
+  const indicator = document.getElementById('dustIndicator');
+  const dustTextEl = document.getElementById('dustText');
+
+  if (CONFIG.zipCodes[zip]) {
+    // ── Known zip: use preset data ──
+    const data = CONFIG.zipCodes[zip];
+    selectedZip = zip;
+    selectedDust = data.dust;
+    selectedDustLabel = data.label;
+    selectedDustNote = data.note;
+    selectedArea = data.area;
+
+    input.classList.remove('zip-valid');
+    input.classList.add('zip-known');
+    status.innerHTML = `<span class="zip-match">✦ ${data.area} — ${data.label} dust zone (${data.dust}x factor)</span>`;
+
+    indicator.classList.add('visible');
+    dustTextEl.innerHTML = `<strong>${selectedDustLabel} dust zone</strong> — ${selectedDustNote}. We factor this into your estimate for the most accurate results.`;
+  } else {
+    // ── Unknown zip: auto-detect state & climate ──
+    const stateInfo = getStateInfo(zip);
+
+    if (stateInfo) {
+      const climateData = CLIMATE_DUST_DEFAULTS[stateInfo.climate] || CLIMATE_DUST_DEFAULTS.suburban;
+
+      selectedZip = zip;
+      selectedDust = climateData.dust;
+      selectedDustLabel = climateData.label;
+      selectedDustNote = climateData.note;
+      selectedArea = stateInfo.name;
+
+      // Override electricity rate & solar production with state-specific data
+      // (only if user hasn't manually set them via URL params or admin)
+      CONFIG._autoRate = stateInfo.elecRate;
+      CONFIG._autoProd = stateInfo.solarProd;
+      CONFIG._autoRegion = stateInfo.name;
+      CONFIG._autoClimate = stateInfo.climate;
+
+      input.classList.remove('zip-known');
+      input.classList.add('zip-valid');
+      status.innerHTML = `<span class="zip-ok">✓ ${stateInfo.name} — using ${stateInfo.climate} climate estimates ($${stateInfo.elecRate.toFixed(2)}/kWh, ${stateInfo.solarProd} kWh/kW/yr)</span>`;
+
+      indicator.classList.add('visible');
+      dustTextEl.innerHTML = `<strong>${selectedDustLabel} conditions</strong> for ${stateInfo.name} — ${selectedDustNote}. We factor this into your estimate for the most accurate results.`;
+    } else {
+      // Can't detect state — use generic estimates
+      const climateData = CLIMATE_DUST_DEFAULTS.suburban;
+      selectedZip = zip;
+      selectedDust = climateData.dust;
+      selectedDustLabel = climateData.label;
+      selectedDustNote = climateData.note;
+      selectedArea = 'your area';
+
+      input.classList.remove('zip-known');
+      input.classList.add('zip-valid');
+      status.innerHTML = `<span class="zip-ok">✓ Got it! Using standard estimates for your area.</span>`;
+
+      indicator.classList.add('visible');
+      dustTextEl.innerHTML = `<strong>${selectedDustLabel} conditions</strong> — ${selectedDustNote}. We factor this into your estimate for the most accurate results.`;
+    }
+  }
+
+  btn.disabled = false;
+}
+
+// ═══════════════════════════════════════════
+// GOOGLE MAPS - ADDRESS AUTOCOMPLETE & MAP
+// ═══════════════════════════════════════════
+function initAddressAutocomplete() {
+  if (GOOGLE_MAPS_API_KEY === 'YOUR_GOOGLE_MAPS_API_KEY' || !GOOGLE_MAPS_API_KEY) return;
+
+  onMapsReady(() => {
+    // Show the address input field
+    document.getElementById('addressGroup').style.display = 'block';
+
+    const input = document.getElementById('addressInput');
+    const autocomplete = new google.maps.places.Autocomplete(input, {
+      types: ['address'],
+      componentRestrictions: { country: 'us' },
+      fields: ['formatted_address', 'geometry']
+    });
+
+    // Bias results toward the client's service area
+    autocomplete.setBounds(new google.maps.LatLngBounds(
+      new google.maps.LatLng(CONFIG.mapBoundsSW.lat, CONFIG.mapBoundsSW.lng),
+      new google.maps.LatLng(CONFIG.mapBoundsNE.lat, CONFIG.mapBoundsNE.lng)
+    ));
+
+    autocomplete.addListener('place_changed', () => {
+      const place = autocomplete.getPlace();
+      if (place.geometry && place.geometry.location) {
+        userAddress = {
+          formatted_address: place.formatted_address,
+          lat: place.geometry.location.lat(),
+          lng: place.geometry.location.lng()
+        };
+      }
+    });
+  });
+}
+
+function renderPropertyMap() {
+  if (!userAddress || !window._mapsReady) return;
+
+  const mapSection = document.getElementById('mapSection');
+  if (!mapSection) return;
+  mapSection.style.display = 'block';
+
+  const addrText = document.getElementById('mapAddressText');
+  if (addrText) addrText.textContent = userAddress.formatted_address;
+
+  const mapDiv = document.getElementById('propertyMap');
+  const latLng = { lat: userAddress.lat, lng: userAddress.lng };
+
+  propertyMap = new google.maps.Map(mapDiv, {
+    center: latLng,
+    zoom: 20,
+    mapTypeId: 'satellite',
+    tilt: 0,
+    disableDefaultUI: true,
+    zoomControl: true,
+    gestureHandling: 'cooperative',
+    mapTypeControl: false,
+  });
+
+  propertyMarker = new google.maps.Marker({
+    position: latLng,
+    map: propertyMap,
+    title: 'Your Property',
+    icon: {
+      path: google.maps.SymbolPath.CIRCLE,
+      scale: 10,
+      fillColor: '#F7A61B',
+      fillOpacity: 0.9,
+      strokeColor: '#FFFFFF',
+      strokeWeight: 3
+    }
+  });
+
+  // Add a circle overlay to highlight the roof area
+  new google.maps.Circle({
+    map: propertyMap,
+    center: latLng,
+    radius: 12,
+    strokeColor: '#F7A61B',
+    strokeOpacity: 0.8,
+    strokeWeight: 2,
+    fillColor: '#F7A61B',
+    fillOpacity: 0.15
+  });
+}
+
+function setMapView(type, btn) {
+  if (!propertyMap) return;
+  propertyMap.setMapTypeId(type);
+  // Update active button
+  document.querySelectorAll('.map-view-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function goToStep(step) {
+  if (step === 2 && !selectedZip) {
+    // Flash the zip input to draw attention
+    const input = document.getElementById('zipInput');
+    const status = document.getElementById('zipStatus');
+    input.focus();
+    input.style.borderColor = 'var(--alert-red)';
+    status.innerHTML = '<span class="zip-error">Please enter your zip code first</span>';
+    setTimeout(() => { input.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${step}`).classList.add('active');
+
+  document.querySelectorAll('.step-tab').forEach(tab => {
+    const tabStep = parseInt(tab.dataset.step);
+    tab.classList.remove('active', 'completed');
+    if (tabStep === step) tab.classList.add('active');
+    if (tabStep < step) tab.classList.add('completed');
+  });
+}
+
+// ═══════════════════════════════════════════
+// EFFICIENCY LOSS MODEL
+// ═══════════════════════════════════════════
+function getEfficiencyLoss(monthsSinceCleaned, dustFactor) {
+  const baseMonthlyRate = 0.02;
+  let months = monthsSinceCleaned;
+  if (months === 0) months = 18;
+  let rawLoss = baseMonthlyRate * dustFactor * months;
+  let loss = 0.35 * (1 - Math.exp(-rawLoss / 0.35));
+  return Math.min(loss, 0.35);
+}
+
+// ═══════════════════════════════════════════
+// CALCULATE
+// ═══════════════════════════════════════════
+function calculate() {
+  const numPanels = parseInt(document.getElementById('numPanels').value) || 20;
+  const systemSize = parseFloat(document.getElementById('systemSize').value) || (numPanels * 0.38);
+  const monthlyBill = parseFloat(document.getElementById('monthlyBill').value) || 250;
+  const lastCleaned = parseInt(document.getElementById('lastCleaned').value);
+  const stories = selectedStories;
+
+  // Use state-auto-detected rate/production if zip wasn't in preset list
+  const isPresetZip = CONFIG.zipCodes[selectedZip];
+  const defaultRate = isPresetZip ? CONFIG.elecRate : (CONFIG._autoRate || CONFIG.elecRate);
+  const solarProd = isPresetZip ? CONFIG.solarProduction : (CONFIG._autoProd || CONFIG.solarProduction);
+  const regionLabel = isPresetZip ? CONFIG.regionName : (CONFIG._autoRegion || CONFIG.regionName);
+
+  // Derive effective electricity rate from the user's actual bill
+  // Logic: monthlyBill / estimated monthly kWh consumption = effective $/kWh
+  // Estimated monthly consumption = (systemSize * solarProd / 12) + grid kWh
+  // Simplified: use bill to calculate effective rate, bounded by reasonable range
+  const annualProduction = systemSize * solarProd;
+  const estimatedMonthlyKwh = monthlyBill / defaultRate; // what they'd use at the default rate
+  const billDerivedRate = monthlyBill / Math.max(estimatedMonthlyKwh, 200); // avoid divide-by-tiny
+  // Use the default rate (which is regionally accurate) but scale the money lost
+  // relative to the user's actual bill — this keeps physics correct while making
+  // the dollar amounts personalized to their situation
+  const rate = defaultRate;
+
+  const effLoss = getEfficiencyLoss(lastCleaned, selectedDust);
+  const effPercent = (effLoss * 100).toFixed(1);
+  const cleanPercent = (100 - effLoss * 100).toFixed(1);
+  const annualKwhLost = annualProduction * effLoss;
+  const monthlyKwhLost = annualKwhLost / 12;
+  const annualMoneyLost = annualKwhLost * rate;
+  const monthlyMoneyLost = annualMoneyLost / 12;
+
+  // What percentage of their bill is being wasted
+  const billWastePercent = monthlyBill > 0 ? ((monthlyMoneyLost / monthlyBill) * 100).toFixed(0) : 0;
+
+  // Per-panel pricing with story surcharge
+  let cleaningCost = numPanels * CONFIG.pricePerPanel;
+  if (stories >= 2) cleaningCost += CONFIG.twoStoryAdder;
+  cleaningCost = Math.max(cleaningCost, CONFIG.minPrice); // enforce minimum
+  const cleaningsPerYear = CONFIG.cleaningsPerYear;
+  const discount = cleaningsPerYear > 1 ? (CONFIG.multiCleanDiscount / 100) : 0;
+  const annualCleaningCost = cleaningCost * cleaningsPerYear * (1 - discount);
+  const annualNetSavings = annualMoneyLost - annualCleaningCost;
+  const fiveYearLoss = annualMoneyLost * 5;
+  const fiveYearCleaningCost = annualCleaningCost * 5;
+  const fiveYearNetSavings = fiveYearLoss - fiveYearCleaningCost;
+  const roi = annualCleaningCost > 0 ? ((annualNetSavings / annualCleaningCost) * 100) : 0;
+  const paybackDays = annualMoneyLost > 0 ? Math.round((annualCleaningCost / annualMoneyLost) * 365) : 0;
+
+  // Store results for PDF
+  lastCalcResults = {
+    systemSize, monthlyBill, lastCleaned, rate, numPanels, stories, solarProd, regionLabel,
+    annualProduction, effLoss, effPercent, cleanPercent,
+    annualKwhLost, monthlyKwhLost, annualMoneyLost, monthlyMoneyLost,
+    billWastePercent,
+    cleaningCost, cleaningsPerYear, discount, annualCleaningCost,
+    annualNetSavings, fiveYearLoss, fiveYearCleaningCost, fiveYearNetSavings,
+    roi, paybackDays,
+    selectedZip, selectedArea, selectedDustLabel, selectedDustNote, selectedDust,
+    userAddress: userAddress ? userAddress.formatted_address : null,
+    date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  };
+
+  goToStep(3);
+  document.getElementById('solarCalc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const resultsDiv = document.getElementById('resultsContent');
+  resultsDiv.style.display = 'block';
+  resultsDiv.innerHTML = `
+    <div class="results-hero">
+      <div class="label">You could be losing up to</div>
+      <div class="big-number">$${annualMoneyLost.toFixed(0)} <span class="per-year">/ year</span></div>
+      <div class="tagline">from dirty solar panels at your ${selectedArea} home</div>
+      <div class="tagline" style="margin-top: 4px; font-size: 0.85rem; color: white; font-weight: 600;">That's about <strong>${billWastePercent}%</strong> of your $${monthlyBill}/mo electric bill going to waste every month</div>
+    </div>
+
+    <!-- Satellite Map (shows if address was entered) -->
+    <div class="map-section" id="mapSection" style="display:none;">
+      <div class="map-header">
+        <div class="map-title">📍 Your Property</div>
+        <div class="map-view-toggle">
+          <button class="active" onclick="setMapView('satellite', this)">Satellite</button>
+          <button onclick="setMapView('roadmap', this)">Map</button>
+        </div>
+      </div>
+      <div id="propertyMap"></div>
+      <div class="map-address-bar">
+        <span>📌</span> <span class="addr" id="mapAddressText"></span>
+      </div>
+    </div>
+
+    <div class="results-body">
+      <div class="results-grid">
+        <div class="result-card alert">
+          <div class="rc-label">Monthly Loss</div>
+          <div class="rc-value">$${monthlyMoneyLost.toFixed(0)}</div>
+          <div class="rc-detail">${billWastePercent}% of your $${monthlyBill}/mo bill</div>
+        </div>
+        <div class="result-card alert">
+          <div class="rc-label">Efficiency Lost</div>
+          <div class="rc-value">${effPercent}%</div>
+          <div class="rc-detail">Due to dust & debris</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="rc-label">Cleaning Cost</div>
+          <div class="rc-value">~$${cleaningCost.toFixed(0)}</div>
+          <div class="rc-detail">${numPanels} panels${stories >= 2 ? ' • 2-story (+$' + CONFIG.twoStoryAdder + ')' : ' • 1-story'}</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="rc-label">Net Annual Savings</div>
+          <div class="rc-value" style="${annualNetSavings < 0 ? 'color:var(--alert-red)' : ''}">${sgnMoney(annualNetSavings)}</div>
+          <div class="rc-detail">After ${cleaningsPerYear}x cleaning/yr</div>
+        </div>
+      </div>
+
+      <div class="efficiency-section">
+        <div class="eff-title">Your Solar Panel Efficiency Right Now</div>
+        <div class="eff-bar-wrapper">
+          <div class="eff-bar-clean" style="width: ${cleanPercent}%">${cleanPercent}%</div>
+          <div class="eff-bar-lost" style="width: ${effPercent}%">${parseFloat(effPercent) >= 5 ? '-' + effPercent + '%' : ''}</div>
+        </div>
+        <div class="eff-bar-labels">
+          <span>Producing</span>
+          <span>Lost to Dust</span>
+        </div>
+      </div>
+
+      <div class="dust-context">
+        <span class="dc-icon">🏜️</span>
+        <div class="dc-text">
+          Your area (${selectedZip}) has <strong>${selectedDustLabel.toLowerCase()} dust levels</strong> due to ${selectedDustNote.toLowerCase()}. ${CONFIG.regionDustNote}
+        </div>
+      </div>
+
+      <div class="roi-table-section">
+        <div class="rt-title">Your Cleaning ROI Projection</div>
+        <table class="roi-mini-table">
+          <thead>
+            <tr><th>Timeframe</th><th>Energy Recovered</th><th>Cleaning Cost</th><th>Net Savings</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Year</td>
+              <td class="money-pos">+$${annualMoneyLost.toFixed(0)}</td>
+              <td class="money-neg">-$${annualCleaningCost.toFixed(0)}</td>
+              <td class="${sgnClass(annualNetSavings)}">${sgnMoney(annualNetSavings)}</td>
+            </tr>
+            <tr>
+              <td>3 Years</td>
+              <td class="money-pos">+$${(annualMoneyLost * 3).toFixed(0)}</td>
+              <td class="money-neg">-$${(annualCleaningCost * 3).toFixed(0)}</td>
+              <td class="${sgnClass(annualNetSavings)}">${sgnMoney(annualNetSavings * 3)}</td>
+            </tr>
+            <tr>
+              <td>5 Years</td>
+              <td class="money-pos">+$${fiveYearLoss.toFixed(0)}</td>
+              <td class="money-neg">-$${fiveYearCleaningCost.toFixed(0)}</td>
+              <td class="${sgnClass(fiveYearNetSavings)}">${sgnMoney(fiveYearNetSavings)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer">
+        <strong>How we calculated this:</strong> Based on your ${systemSize} kW system producing ~${annualProduction.toLocaleString()} kWh/year in ${regionLabel} (${solarProd} kWh/kW), at the local rate of $${rate.toFixed(3)}/kWh. Efficiency loss model uses research from Duke University, UC San Diego, and NREL, adjusted for your area's conditions. Actual results may vary.
+      </div>
+
+      <button class="sources-toggle" onclick="toggleSources()">View research sources ▾</button>
+      <div class="sources-content" id="sourcesContent">
+        • Duke University / Indian Institute of Technology (2017): Dust buildup reduced solar output by up to 25-50% in heavily soiled environments.<br>
+        • UC San Diego (2013): 7.4% efficiency loss after 145 days without cleaning in dry California conditions.<br>
+        • NREL: Recommends ~$30/kW/year for solar panel maintenance.<br>
+        • SolarReviews: ${regionLabel} produces ~${solarProd.toLocaleString()} kWh/kW/year on south-facing roofs.<br>
+        • EnergySage: ${regionLabel} residential electricity rate averages ~$${rate.toFixed(2)}/kWh.
+      </div>
+
+      <!-- Download PDF Button -->
+      <div class="btn-row" style="margin-top: 20px;">
+        <button class="cbtn cbtn-download" onclick="downloadPDF()">
+          📄 Download PDF Report
+        </button>
+      </div>
+
+      <div class="cta-separator">
+        <span>Get Your Free Quote</span>
+      </div>
+
+      <div class="book-box">
+        <div class="lc-title" style="justify-content:center;font-weight:700;color:var(--earth-brown)">☀️ Ready to get that power back?</div>
+        <p>Send this estimate to ${CONFIG.bizName} and we'll confirm your price and a date.</p>
+        <button class="cbtn cbtn-cta" onclick="bookFromCalc()">Book this cleaning →</button>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <button class="cbtn cbtn-secondary" onclick="restart()" style="font-size: 0.8rem;">↻ Start Over</button>
+      </div>
+    </div>
+  `;
+
+  // Render the satellite map if the user entered an address
+  renderPropertyMap();
+}
+
+function sgnMoney(v){ return (v < 0 ? '-' : '+') + '$' + Math.abs(v).toFixed(0); }
+function sgnClass(v){ return v < 0 ? 'money-neg' : 'money-pos'; }
+
+function toggleSources() {
+  document.getElementById('sourcesContent').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════
+// PDF GENERATION
+// ═══════════════════════════════════════════
+function generatePDF(customerName) {
+  if (!window.jspdf) return null; // library not loaded
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p', 'mm', 'letter');
+  const r = lastCalcResults;
+  const W = 215.9;
+  const margin = 20;
+  const contentW = W - margin * 2;
+  let y = 0;
+
+  // ─── Header Band ───
+  doc.setFillColor(13, 79, 115); // sky-deep
+  doc.rect(0, 0, W, 42, 'F');
+
+  doc.setFillColor(247, 166, 27); // sun-gold
+  doc.rect(0, 42, W, 3, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(22);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Solar Panel Savings Estimate', margin, 20);
+
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Prepared for ${customerName || 'Homeowner'} | ${r.date}`, margin, 30);
+  doc.text(`${CONFIG.bizName} | ${CONFIG.bizPhone} | ${CONFIG.bizWebsite}`, margin, 37);
+
+  y = 55;
+
+  // ─── Summary Box ───
+  doc.setFillColor(253, 246, 236); // desert-sand
+  doc.roundedRect(margin, y, contentW, 38, 3, 3, 'F');
+
+  doc.setTextColor(74, 55, 40); // earth-brown
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.text('YOUR ESTIMATED ANNUAL LOSS FROM DIRTY PANELS', margin + 8, y + 12);
+
+  doc.setTextColor(192, 57, 43); // alert-red
+  doc.setFontSize(28);
+  doc.text(`$${r.annualMoneyLost.toFixed(0)}`, margin + 8, y + 30);
+
+  doc.setTextColor(107, 83, 68);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`per year | ${r.selectedArea} (${r.selectedZip})`, margin + 60, y + 30);
+
+  y += 48;
+
+  // ─── System Details ───
+  doc.setTextColor(75, 85, 99);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'bold');
+  doc.text('YOUR SYSTEM DETAILS', margin, y);
+  y += 6;
+
+  doc.setDrawColor(229, 231, 235);
+  doc.line(margin, y, W - margin, y);
+  y += 6;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+
+  const details = [
+    ['System Size', `${r.systemSize} kW (approx. ${r.numPanels} panels)`],
+    ['Monthly Electric Bill', `$${r.monthlyBill}`],
+    ['Annual Solar Production', `${r.annualProduction.toLocaleString()} kWh`],
+    ['Electricity Rate', `$${r.rate.toFixed(3)}/kWh`],
+    ['Local Dust Level', `${r.selectedDustLabel} (factor: ${r.selectedDust}x)`],
+    ['Estimated Efficiency Loss', `${r.effPercent}%`],
+  ];
+
+  details.forEach(([label, value]) => {
+    doc.setTextColor(156, 163, 175);
+    doc.text(label, margin + 4, y);
+    doc.setTextColor(31, 41, 55);
+    doc.text(value, margin + 75, y);
+    y += 5.5;
+  });
+
+  y += 6;
+
+  // ─── Financial Impact ───
+  doc.setTextColor(75, 85, 99);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'bold');
+  doc.text('FINANCIAL IMPACT', margin, y);
+  y += 6;
+  doc.setDrawColor(229, 231, 235);
+  doc.line(margin, y, W - margin, y);
+  y += 8;
+
+  // Table header
+  doc.setFillColor(249, 250, 251);
+  doc.rect(margin, y - 4, contentW, 7, 'F');
+  doc.setTextColor(156, 163, 175);
+  doc.setFontSize(8);
+  const cols = [margin + 4, margin + 45, margin + 90, margin + 135];
+  doc.text('TIMEFRAME', cols[0], y);
+  doc.text('ENERGY RECOVERED', cols[1], y);
+  doc.text('CLEANING COST', cols[2], y);
+  doc.text('NET SAVINGS', cols[3], y);
+  y += 7;
+
+  doc.setFontSize(9);
+  const rows = [
+    ['1 Year', `+$${r.annualMoneyLost.toFixed(0)}`, `-$${r.annualCleaningCost.toFixed(0)}`, `+$${r.annualNetSavings.toFixed(0)}`],
+    ['3 Years', `+$${(r.annualMoneyLost * 3).toFixed(0)}`, `-$${(r.annualCleaningCost * 3).toFixed(0)}`, `+$${(r.annualNetSavings * 3).toFixed(0)}`],
+    ['5 Years', `+$${r.fiveYearLoss.toFixed(0)}`, `-$${r.fiveYearCleaningCost.toFixed(0)}`, `+$${r.fiveYearNetSavings.toFixed(0)}`],
+  ];
+
+  rows.forEach(row => {
+    doc.setTextColor(75, 85, 99);
+    doc.setFont('helvetica', 'normal');
+    doc.text(row[0], cols[0], y);
+    doc.setTextColor(46, 139, 87);
+    doc.setFont('helvetica', 'bold');
+    doc.text(row[1], cols[1], y);
+    doc.setTextColor(192, 57, 43);
+    doc.text(row[2], cols[2], y);
+    doc.setTextColor(46, 139, 87);
+    doc.text(row[3], cols[3], y);
+    y += 6;
+    doc.setDrawColor(243, 244, 246);
+    doc.line(margin, y - 2, W - margin, y - 2);
+  });
+
+  y += 8;
+
+  // ─── Cleaning Recommendation ───
+  doc.setFillColor(236, 253, 245); // light green
+  doc.roundedRect(margin, y, contentW, 32, 3, 3, 'F');
+
+  doc.setTextColor(46, 139, 87);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'bold');
+  doc.text('OUR RECOMMENDATION', margin + 8, y + 10);
+
+  doc.setTextColor(74, 55, 40);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  const recText = `Schedule ${r.cleaningsPerYear} professional cleaning${r.cleaningsPerYear > 1 ? 's' : ''} per year at ~$${r.cleaningCost.toFixed(0)} per visit${r.discount > 0 ? ` (${(r.discount * 100).toFixed(0)}% multi-cleaning discount applied)` : ''}. This keeps your panels running at peak efficiency and puts an estimated +$${r.annualNetSavings.toFixed(0)} back in your pocket each year.`;
+  const recLines = doc.splitTextToSize(recText, contentW - 16);
+  doc.text(recLines, margin + 8, y + 18);
+
+  y += 42;
+
+  // ─── Local Context ───
+  doc.setTextColor(156, 163, 175);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  const contextText = `Local conditions: ${r.selectedDustNote}. ${CONFIG.regionDustNote} Sources: Duke University, UC San Diego, NREL, SolarReviews, EnergySage.`;
+  const contextLines = doc.splitTextToSize(contextText, contentW);
+  doc.text(contextLines, margin, y);
+
+  y += 16;
+
+  // ─── Footer ───
+  doc.setDrawColor(247, 166, 27);
+  doc.setLineWidth(0.5);
+  doc.line(margin, y, W - margin, y);
+  y += 6;
+
+  doc.setTextColor(74, 55, 40);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'bold');
+  doc.text(CONFIG.bizName, margin, y);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`${CONFIG.bizPhone} | ${CONFIG.bizWebsite}`, margin, y + 5);
+  doc.setTextColor(156, 163, 175);
+  doc.setFontSize(7);
+  doc.text('This estimate is for informational purposes only. Actual results may vary based on panel orientation, shading, system age, and weather.', margin, y + 12);
+
+  return doc;
+}
+
+async function downloadPDF() {
+  if (!lastCalcResults) return;
+  await loadJsPDF();
+  const doc = generatePDF('Homeowner');
+  if (doc) {
+    doc.save(`Solar-Savings-Estimate-${selectedZip}-${CONFIG.bizName.replace(/\s+/g, '-')}.pdf`);
+  } else {
+    openPrintableReport('Homeowner');
+  }
+}
+
+// Fallback: open a printable HTML report in a new window
+function openPrintableReport(customerName) {
+  const r = lastCalcResults;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Solar Savings Estimate - ${CONFIG.bizName}</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;color:#1f2937;padding:40px;max-width:800px;margin:0 auto;line-height:1.6}
+  @media print{body{padding:20px}}
+  .header{background:linear-gradient(135deg,#0D4F73,#1A73A7);color:#fff;padding:24px 28px;border-radius:12px;margin-bottom:24px}
+  .header h1{font-size:22px;margin-bottom:4px}
+  .header p{font-size:12px;opacity:0.8}
+  .gold-bar{height:4px;background:#F7A61B;border-radius:2px;margin-bottom:24px}
+  .big-box{background:#FDF6EC;border:1px solid #F7A61B33;border-radius:10px;padding:20px 24px;margin-bottom:20px;text-align:center}
+  .big-box .label{font-size:12px;color:#6B5344;text-transform:uppercase;letter-spacing:1px}
+  .big-box .amount{font-size:42px;font-weight:bold;color:#C0392B;margin:4px 0}
+  .big-box .sub{font-size:13px;color:#6B5344}
+  h2{font-size:14px;color:#4B5563;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #E5E7EB;padding-bottom:6px;margin:20px 0 12px}
+  .details-grid{display:grid;grid-template-columns:180px 1fr;gap:4px 16px;font-size:13px}
+  .details-grid .lbl{color:#9CA3AF;font-weight:600}
+  .details-grid .val{color:#1f2937}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}
+  th{text-align:left;padding:8px;border-bottom:2px solid #E5E7EB;color:#9CA3AF;font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+  td{padding:8px;border-bottom:1px solid #F3F4F6}
+  .pos{color:#2E8B57;font-weight:bold}
+  .neg{color:#C0392B;font-weight:bold}
+  .rec-box{background:#ECFDF5;border:1px solid #2E8B5733;border-radius:10px;padding:16px 20px;margin:16px 0}
+  .rec-box h3{color:#2E8B57;font-size:13px;margin-bottom:6px}
+  .rec-box p{font-size:12px;color:#4A3728}
+  .footer{margin-top:24px;padding-top:12px;border-top:2px solid #F7A61B;font-size:12px;color:#6B5344}
+  .footer .biz{font-weight:bold;font-size:14px}
+  .disclaimer{font-size:10px;color:#9CA3AF;margin-top:12px;line-height:1.4}
+  .print-btn{display:block;margin:0 auto 20px;padding:12px 32px;background:#1A73A7;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer}
+  .print-btn:hover{background:#0D4F73}
+  @media print{.print-btn{display:none}}
+</style></head><body>
+  <button class="print-btn" onclick="window.print()">🖨️ Print or Save as PDF</button>
+  <div class="header">
+    <h3>Solar Panel Savings Estimate</h3>
+    <p>Prepared for ${customerName} &nbsp;|&nbsp; ${r.date} &nbsp;|&nbsp; ${CONFIG.bizName} &nbsp;|&nbsp; ${CONFIG.bizPhone}</p>
+  </div>
+  <div class="gold-bar"></div>
+  <div class="big-box">
+    <div class="label">Estimated Annual Loss from Dirty Panels</div>
+    <div class="amount">$${r.annualMoneyLost.toFixed(0)}/yr</div>
+    <div class="sub">${r.selectedArea} (${r.selectedZip}) &nbsp;|&nbsp; ${r.selectedDustLabel} dust zone</div>
+  </div>
+  <h2>Your System Details</h2>
+  <div class="details-grid">
+    <span class="lbl">System Size</span><span class="val">${r.systemSize} kW (~${r.numPanels} panels)</span>
+    <span class="lbl">Monthly Electric Bill</span><span class="val">$${r.monthlyBill}</span>
+    <span class="lbl">Annual Production</span><span class="val">${r.annualProduction.toLocaleString()} kWh</span>
+    <span class="lbl">Electricity Rate</span><span class="val">$${r.rate.toFixed(3)}/kWh</span>
+    <span class="lbl">Local Dust Level</span><span class="val">${r.selectedDustLabel} (${r.selectedDust}x factor)</span>
+    <span class="lbl">Efficiency Loss</span><span class="val">${r.effPercent}%</span>
+  </div>
+  <h2>Cleaning ROI Projection</h2>
+  <table>
+    <thead><tr><th>Timeframe</th><th>Energy Recovered</th><th>Cleaning Cost</th><th>Net Savings</th></tr></thead>
+    <tbody>
+      <tr><td>1 Year</td><td class="pos">+$${r.annualMoneyLost.toFixed(0)}</td><td class="neg">-$${r.annualCleaningCost.toFixed(0)}</td><td class="pos">+$${r.annualNetSavings.toFixed(0)}</td></tr>
+      <tr><td>3 Years</td><td class="pos">+$${(r.annualMoneyLost*3).toFixed(0)}</td><td class="neg">-$${(r.annualCleaningCost*3).toFixed(0)}</td><td class="pos">+$${(r.annualNetSavings*3).toFixed(0)}</td></tr>
+      <tr><td>5 Years</td><td class="pos">+$${r.fiveYearLoss.toFixed(0)}</td><td class="neg">-$${r.fiveYearCleaningCost.toFixed(0)}</td><td class="pos">+$${r.fiveYearNetSavings.toFixed(0)}</td></tr>
+    </tbody>
+  </table>
+  <div class="rec-box">
+    <h3>Our Recommendation</h3>
+    <p>Schedule ${r.cleaningsPerYear} professional cleaning${r.cleaningsPerYear > 1 ? 's' : ''} per year at ~$${r.cleaningCost.toFixed(0)} per visit${r.discount > 0 ? ` (${(r.discount*100).toFixed(0)}% multi-cleaning discount)` : ''}. This puts an estimated <strong>+$${r.annualNetSavings.toFixed(0)}/year</strong> back in your pocket.</p>
+  </div>
+  <div class="footer">
+    <div class="biz">${CONFIG.bizName}</div>
+    <div>${CONFIG.bizPhone} &nbsp;|&nbsp; ${CONFIG.bizWebsite}</div>
+  </div>
+  <div class="disclaimer">This estimate is for informational purposes only. Actual results may vary based on panel orientation, shading, system age, and weather. Sources: Duke University, UC San Diego, NREL, SolarReviews, EnergySage.</div>
+</body></html>`;
+
+  const win = window.open('', '_blank');
+  if (win) {
+    win.document.write(html);
+    win.document.close();
+  } else {
+    // If popup blocked, download as HTML file
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Solar-Estimate-${selectedZip}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+// ═══════════════════════════════════════════
+// BOOK: hand the estimate to the site's quote form (one form, one consent)
+// ═══════════════════════════════════════════
+function bookFromCalc() {
+  const r = lastCalcResults; if (!r) return;
+  const f = document.getElementById('qForm'); if (!f) return;
+  const months = { 0: 'never / not sure', 3: 'about 3 months', 6: 'about 6 months', 12: 'about a year', 18: 'about 1.5 years', 24: '2+ years' };
+  f.city.value = r.selectedZip;
+  f.service.value = 'Solar panel cleaning';
+  f.details.value = `Solar estimate: ${r.numPanels} panels, ${r.stories}-story home, ZIP ${r.selectedZip}. Last cleaned ${months[r.lastCleaned] || ''}. Calculator price about $${r.cleaningCost.toFixed(0)} per visit.`;
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => f.elements.namedItem('name').focus({ preventScroll: true }), 600);
+}
+
+function restart() {
+  selectedZip = null;
+  selectedDust = 1.0;
+  lastCalcResults = null;
+  userAddress = null;
+  propertyMap = null;
+  propertyMarker = null;
+  document.getElementById('zipInput').value = '';
+  document.getElementById('zipInput').classList.remove('zip-valid', 'zip-known');
+  document.getElementById('zipStatus').innerHTML = '';
+  document.getElementById('btnStep2').disabled = true;
+  document.getElementById('dustIndicator').classList.remove('visible');
+  document.getElementById('resultsContent').style.display = 'none';
+  const addrInput = document.getElementById('addressInput');
+  if (addrInput) addrInput.value = '';
+  goToStep(1);
+}
+
+// ═══════════════════════════════════════════
+// INIT ON LOAD
+// ═══════════════════════════════════════════
+init();
+</script>
+</div>
 </div></section>
 
 <style>
@@ -205,12 +2629,12 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <style>
 .ct{background:var(--navy);color:#fff}.ct .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
 .ct .lede{color:#b9d0d7}
-form{display:grid;gap:14px;background:#0f2836;border:1px solid #23495a;border-radius:14px;padding:clamp(18px,3vw,28px)}
+#qForm{display:grid;gap:14px;background:#0f2836;border:1px solid #23495a;border-radius:14px;padding:clamp(18px,3vw,28px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form label{display:grid;gap:6px;font-size:15px;font-weight:500}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1px solid #2f5a6a;background:#0b1f2a;color:#fff;min-height:46px}
+#qForm label{display:grid;gap:6px;font-size:15px;font-weight:500}
+#qForm input,#qForm select,#qForm textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1px solid #2f5a6a;background:#0b1f2a;color:#fff;min-height:46px}
 .cons{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-weight:400!important;font-size:13.5px!important;color:#c3d6dc;line-height:1.5}
-.cons input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--teal)}
+#qForm .cons input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--teal)}
 .cons a{color:var(--teal)}#fMsg{font-weight:600;min-height:1.4em;margin:0}
 .ctinfo p{margin:0 0 6px}.ctinfo b{display:block;margin-top:16px;color:var(--teal);font-weight:600}
 @media(max-width:820px){.ct .grid{grid-template-columns:1fr}}@media(max-width:520px){.two{grid-template-columns:1fr}}
@@ -260,12 +2684,10 @@ $('gPrev').addEventListener('click',()=>step(-1));$('gNext').addEventListener('c
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 $('yr').textContent=new Date().getFullYear();
 $('qForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(!f.name.value.trim()||!f.phone.value.trim()){$('fMsg').textContent='Please add your name and phone number.';return}
+  if(!f.elements.namedItem('name').value.trim()||!f.phone.value.trim()){$('fMsg').textContent='Please add your name and phone number.';return}
   $('fMsg').textContent='Preview only: this form gets connected to Jeremy’s CRM before launch.'});
 }
 
-/* Solar calculator: size the iframe to its content when the calculator reports its height */
-addEventListener('message',function(e){if(e.origin!=='https://buildingfutures-tools.bfmarketing2010.workers.dev')return;var d=e.data;if(!d||d.type!=='bf-calc-height')return;var h=Math.ceil(+d.height);if(h>200&&h<6000){var f=document.querySelector('.embed iframe');if(f)f.style.height=h+'px'}});
 </script>
 </body>
 </html>
