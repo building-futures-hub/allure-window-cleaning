@@ -38,14 +38,14 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <style>
 .draft{background:#fff3a8;color:#3a3000;font-size:14px;text-align:center;padding:8px 16px}
 .hd{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #1d3b4b}
-.hd .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.hd .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap;max-width:1300px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand img{width:46px;height:auto}.brand b{font:700 19px/1.1 'Josefin Sans',sans-serif;letter-spacing:.01em}
 .hd nav{display:flex;gap:18px;font-size:15px}.hd nav a{text-decoration:none;color:#cfe3e8}.hd nav a:hover{color:var(--teal)}
 .hd .ph{font-weight:600;text-decoration:none;white-space:nowrap}
 .mb{display:none;width:44px;height:44px;border:1px solid #2a5566;border-radius:8px;background:transparent;color:#fff;cursor:pointer;flex:none;align-items:center;justify-content:center}
-.mb svg{width:22px;height:22px}@media(min-width:1181px){.hd nav .mo{display:none}}
-@media(max-width:1180px){.mb{display:inline-flex}.hd nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;gap:0;padding:6px max(5vw,16px) 14px;border-bottom:1px solid #1d3b4b;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.mb svg{width:22px;height:22px}@media(min-width:1281px){.hd nav .mo{display:none}.hd .wrap{flex-wrap:nowrap}}
+@media(max-width:1280px){.mb{display:inline-flex}.hd nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;gap:0;padding:6px max(5vw,16px) 14px;border-bottom:1px solid #1d3b4b;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .hd.open nav{display:flex}.hd nav a{padding:13px 2px;font-size:17px;border-bottom:1px solid #18394a}.hd nav a:last-child{border-bottom:0}.hd{position:sticky}}
 @media(max-width:480px){.hd .ph{display:none}.brand b{font-size:16px}.brand img{width:38px}.hd .btn{padding:0 14px;font-size:15px;min-height:44px}.hd .wrap{gap:8px;flex-wrap:nowrap}.hd .btn{flex:none}}
 </style>
@@ -108,7 +108,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <style>
 .calc{background:var(--navy);color:#fff}.calc .lede{color:#b9d0d7}
 .embed{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.embed iframe{display:block;width:100%;min-height:1500px;border:0}
+.embed iframe{display:block;width:100%;height:1500px;border:0;transition:height .25s ease}
 </style>
 <section class="band calc" id="solar"><div class="wrap">
   <h2>Instant solar cleaning estimate</h2>
@@ -263,6 +263,9 @@ $('qForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(!f.name.value.trim()||!f.phone.value.trim()){$('fMsg').textContent='Please add your name and phone number.';return}
   $('fMsg').textContent='Preview only: this form gets connected to Jeremy’s CRM before launch.'});
 }
+
+/* Solar calculator: size the iframe to its content when the calculator reports its height */
+addEventListener('message',function(e){if(e.origin!=='https://buildingfutures-tools.bfmarketing2010.workers.dev')return;var d=e.data;if(!d||d.type!=='bf-calc-height')return;var h=Math.ceil(+d.height);if(h>200&&h<6000){var f=document.querySelector('.embed iframe');if(f)f.style.height=h+'px'}});
 </script>
 </body>
 </html>
